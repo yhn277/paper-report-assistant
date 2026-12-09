@@ -1,0 +1,104 @@
+# paper-report-assistant · 依赖路径表
+# ---------------------------------------------------------------------------
+# 解析优先级（三级，命中即停）：
+#   1. 环境变量   —— 每个 skill 有一个专属变量，值写绝对目录
+#   2. 自动探测   —— 依次在 search_roots 下试 candidates（相对路径）
+#   3. fallback   —— 本机已知的绝对路径，仅作最后兜底，别人机器上不命中即可
+#
+# 所以「别人只要把 4 个子 skill 和本 skill 放在同一目录下」就无需改任何路径：
+#   ./paper-report-assistant/
+#   ./academic-writing-skills/      (或其 _deps 结构)
+#   ./nature-paper-xray/
+#   ./paper-analyzer/
+#   ./slide-maker/
+#
+# markers 是"这个目录确实是那个 skill"的判据（相对路径，全部命中才算数），
+# 防止同名目录误认。
+# ---------------------------------------------------------------------------
+
+version: 1
+env_prefix: PRA
+
+# 搜索根，按顺序试。支持 ${ENV_VAR} 与 ~ 展开；未设置的环境变量整条跳过。
+search_roots:
+  - ${PRA_SKILLS_ROOT}
+  - ${WORKBUDDY_SKILLS_DIR}
+  - ~/.workbuddy/skills
+  - .
+  - ..
+  - ../_deps
+  - ./skills
+  - ../skills
+
+skills:
+  academic-writing-skills:
+    role: 质检层（claim scope / 套话审计；不承担写作）
+    env: PRA_ACADEMIC_WRITING_SKILLS
+    markers:
+      - SKILL.md
+      - references/banned_words.md
+      - scripts/audit_prose_patterns.py
+    candidates:
+      - academic-writing-skills/skills/academic-writing-skills
+      - skills/academic-writing-skills
+      - academic-writing-skills
+      - paper-referee/_deps/academic-writing-skills/skills/academic-writing-skills
+    fallback:
+      - C:/Users/20917/WorkBuddy/2026-12-5skill规划/_deps/academic-writing-skills/skills/academic-writing-skills
+    note: >
+      只有含 references/banned_words.md 与 scripts/audit_prose_patterns.py 的那份才算完整版；
+      ~/.workbuddy/skills/paper-referee/_deps/ 下的副本通常只有 paper-review 子 skill，会被 markers 判为不命中。
+
+  nature-paper-xray:
+    role: 理解层（作者路径重建 / 承重判断 / 证据边界）
+    env: PRA_NATURE_PAPER_XRAY
+    markers:
+      - SKILL.md
+      - references/deep-reading-protocol.md
+    candidates:
+      - nature-paper-xray
+      - skills/nature-paper-xray
+      - nature-skills/skills/nature-paper-xray
+    fallback:
+      - C:/Users/20917/.workbuddy/skills/nature-skills/skills/nature-paper-xray
+    note: 天然无头，可直接整篇交给它读。
+
+  paper-analyzer:
+    role: 结构层（九段骨架 / 参数颗粒度；模板废弃、R2 可跳过）
+    env: PRA_PAPER_ANALYZER
+    markers:
+      - SKILL.md
+      - scripts/generate_html.py
+    candidates:
+      - paper-analyzer
+      - skills/paper-analyzer
+      - paper-craft-skills/skills/paper-analyzer
+    fallback:
+      - C:/Users/20917/.workbuddy/skills/paper-craft-skills/skills/paper-analyzer
+    note: 只借它的结构颗粒度与九段路标；它自带的 HTML 模板与 CDN 一律不用。
+
+  slide-maker:
+    role: PPT 层（唯一实现：访谈 → 内容计划 → 设计计划 → deckkit → lint → critic）
+    env: PRA_SLIDE_MAKER
+    markers:
+      - SKILL.md
+      - scripts/extract_pdf.py
+      - scripts/plan_wordcount.py
+      - scripts/check_env.py
+    candidates:
+      - slide-maker
+      - skills/slide-maker
+      - slides_maker/skills/slide-maker
+    fallback:
+      - C:/Users/20917/.workbuddy/skills/slides_maker/skills/slide-maker
+    note: 取图（extract_pdf.py / crop_helper.py）、字数门禁（plan_wordcount.py）、环境自检（check_env.py）都指向这里。
+
+# 自有资产：随本 skill 一起分发，不需要探测，只校验完整性。
+assets:
+  editorial-magazine:
+    role: 写作汇总分支的默认 HTML 呈现层（编辑部杂志 3 件套）
+    path: templates
+    markers:
+      - 骨架.html
+      - 完整示例.html
+      - 模板说明.md

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文精读报告 · 款 C · 编辑部杂志</title>
+<style>
+:root{
+  --bg:#F3EDDF; --paper:#FFFCF5; --panel:#FBF6E9; --side-bg:#F8F2E4;
+  --line:#E4D9C2; --ink:#3A342A; --ink2:#6E6556; --muted:#978D79;
+  --accent:#9C7538; --accent-soft:#EFE2C7; --chip-bg:#F3E7CE;
+  --fold-bg:#FFFDF8; --th-bg:#F5EDD9; --code-bg:#F8F2E4;
+  --answer-bg:#F6EFDD; --ph-bg:#FAF5E9; --bar-bg:#EFE7D5; --demo-bg:#FBF4E4;
+  --red:#B24A3C; --red-bg:#FAEAE5; --green:#55795A; --green-bg:#EAF1E8;
+  --amber:#9A7426; --amber-bg:#F7EED4; --blue:#55728F; --blue-bg:#E9EFF4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14.5px;line-height:1.8}
+a{color:inherit}
+.side{position:fixed;left:0;top:0;bottom:0;width:246px;background:var(--side-bg);border-right:1px solid var(--line);padding:24px 16px;overflow-y:auto;z-index:10}
+.brand{font-size:16px;font-weight:650;letter-spacing:.5px;padding:0 10px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px;margin-top:2px}
+.navcap{font-size:11px;color:var(--muted);letter-spacing:1.5px;padding:8px 10px 6px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:13.5px;color:var(--ink2);margin-bottom:2px}
+.side nav a:hover{background:var(--accent-soft);color:var(--ink)}
+.side nav a .n{font-size:11px;color:var(--accent);background:var(--chip-bg);border-radius:5px;padding:1px 5px;min-width:25px;text-align:center}
+.modebox{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.modebox a{display:block;padding:7px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;color:var(--ink2);margin-bottom:3px}
+.modebox a:hover{background:var(--accent-soft)}
+.modebox a.cur{background:var(--accent);color:#fff}
+.hintbox{margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.6;padding:0 10px}
+.main{margin-left:246px;min-height:100vh;padding:0 34px 70px}
+.top{position:sticky;top:0;z-index:8;background:#F3EDDF;border-bottom:1px solid var(--line);margin:0 -34px;padding:12px 34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px}
+.mbtn{padding:5px 13px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink2);font-size:12.5px;cursor:pointer;font-family:inherit}
+.mbtn.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.top .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink2);border-radius:20px;padding:5px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--accent-soft)}
+.demo{font-size:11.5px;color:var(--accent);border:1px dashed #D7C39A;padding:2px 9px;border-radius:20px;background:var(--demo-bg)}
+.paper{max-width:940px;margin:26px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 38px 44px}
+.panel{display:none}
+.panel.active{display:block}
+h1{font-size:25px;line-height:1.4;margin:0 0 6px;font-weight:650}
+h2{font-size:18px;margin:0 0 14px;font-weight:650;padding-bottom:9px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;margin:20px 0 8px;font-weight:650;color:var(--accent)}
+p{margin:7px 0}
+.sec,.headsec{scroll-margin-top:70px}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.card .lab{font-size:11px;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
+.card .big{font-size:14px;font-weight:600;line-height:1.65}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mini div{background:var(--panel);border-radius:10px;padding:11px 13px;border:1px solid var(--line)}
+.mini .lab{font-size:11px;color:var(--muted)}
+.mini .val{font-size:13px;margin-top:3px}
+.answer{background:var(--answer-bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;padding:13px 17px;margin:14px 0}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;margin-right:5px;vertical-align:middle}
+.t-v{background:var(--red-bg);color:var(--red);border:1px solid #EBC7BF}
+.t-m{background:var(--amber-bg);color:var(--amber);border:1px solid #E8D8AE}
+.t-i{background:var(--blue-bg);color:var(--blue);border:1px solid #CAD9E4}
+.ev{color:var(--red);background:var(--red-bg);border-left:2px solid var(--red);padding:1px 7px;border-radius:0 4px 4px 0;font-size:13px}
+details.fold{border:1px solid var(--line);border-radius:11px;margin:11px 0;background:var(--fold-bg);overflow:hidden}
+details.fold[open]{border-color:#D8C8A6}
+details.fold>summary{list-style:none;cursor:pointer;padding:13px 17px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:14px;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover{background:var(--panel)}
+details.fold>summary::before{content:"";width:0;height:0;border-left:5px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .2s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold>summary .num{font-size:11px;color:var(--accent);background:var(--chip-bg);border-radius:5px;padding:2px 7px;font-weight:500}
+details.fold>summary .st{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 9px}
+.foldbody{padding:4px 20px 20px;border-top:1px dashed var(--line)}
+.note{font-size:12px;color:var(--muted);background:var(--panel);border-radius:7px;padding:8px 12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.8px;margin:12px 0}
+th{background:var(--th-bg);text-align:left;padding:8px 10px;border:1px solid var(--line);font-weight:600;color:var(--ink2)}
+td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--fold-bg)}
+.fig{margin:16px 0}
+.ph{border:1.5px dashed #D3C09A;background:var(--ph-bg);border-radius:10px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:12px;gap:3px}
+.ph .ic{font-size:21px;color:var(--accent);line-height:1}
+figcaption{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}
+.formula,.pb{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:"Cambria Math",Consolas,serif;font-size:13px;margin:8px 0;overflow-x:auto}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:11.5px;line-height:1.6;overflow-x:auto;margin:8px 0;font-family:Consolas,Monaco,monospace}
+.score{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:12.5px}
+.score .name{width:110px;color:var(--ink2)}
+.bar{flex:1;height:7px;background:var(--bar-bg);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.score .v{width:26px;color:var(--muted);font-size:11.5px}
+ul,ol{margin:7px 0;padding-left:22px}
+li{margin:4px 0}
+.grade{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 15px;font-size:12.5px;margin:12px 0}
+.grade b{color:var(--accent)}
+.qa{border-left:3px solid var(--line);padding-left:14px;margin:18px 0}
+.qa .q{font-weight:600;margin-bottom:6px}
+hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
+.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+@media(max-width:860px){.side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}.main{margin-left:0;padding:0 16px 50px}.top{margin:0 -16px;padding:10px 16px}.paper{padding:22px 18px}.cards,.mini{grid-template-columns:1fr}}
+@media print{.side,.top{display:none}.main{margin:0;padding:0}.paper{border:0;max-width:none}.panel{display:block!important}details.fold{break-inside:avoid}}
+
+
+:root{--bg:#F4EEE0;--paper:#FFFAEE;--panel:#F1E7D2;--side-bg:#5A4E3C;--line:#D8C8A6;--ink:#2E2A22;--ink2:#635A48;--muted:#8F846C;--accent:#8C3F36;--accent-soft:#EEDCD2;--chip-bg:#EFE2CC;--fold-bg:#FFFDF7;--th-bg:#EFE4CE;--code-bg:#F2E9D6;--answer-bg:#F7E9DC;--ph-bg:#F5EDDA;--bar-bg:#E7DBC3;--demo-bg:#F0E3D0;--red:#A33A32;--red-bg:#F6E2DC;--green:#4E7151;--green-bg:#E9F1E7;--amber:#9A7426;--amber-bg:#F6EED6;--blue:#4F6D8A;--blue-bg:#E8EFF5}
+.side{background:var(--side-bg);color:#F4EEE0;border-right:0}
+.side .brand{border-bottom-color:#76664E;color:#FFF8EA}
+.side .navcap{color:#C9B99C}
+.side nav a{color:#E8DFCE}
+.side nav a:hover{background:#75664F;color:#fff}
+.side nav a .n{background:#76664E;color:#F5E8D0}
+.side .modebox{border-top-color:#76664E}
+.side .modebox a{color:#E8DFCE}
+.side .modebox a.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.side .hintbox{color:#C9B99C}
+.top{background:rgba(244,238,224,.95)}
+.paper{border:0;border-top:7px solid var(--accent);border-radius:0;padding:34px 42px 48px;box-shadow:0 8px 26px rgba(80,60,40,.08)}
+h1{font-family:"Songti SC",Georgia,serif;font-size:32px;line-height:1.3;letter-spacing:1px}
+h2{font-family:"Songti SC",Georgia,serif;font-size:21px;border-bottom:0;border-top:2px solid var(--ink);padding-top:10px}
+.bignum{display:inline-block;font-family:Georgia,serif;font-size:40px;color:var(--accent);line-height:1;margin-right:10px;vertical-align:-4px}
+details.fold{border-radius:0;border:0;border-left:4px solid var(--accent)}
+details.fold>summary{padding-left:14px}
+.card,.mini div{border-radius:0;border-left:3px solid var(--accent)}
+.tag{border-radius:2px}
+.answer{border-radius:0;background:#F9E9DE}
+.qa{border-left-color:var(--accent)}
+.ph{border-radius:0}
+</style>
+</head>
+<body>
+<aside class="side"><div class="brand">论文精读报告<small>PAPER DEEP-READ REPORT</small></div><div class="navcap">报告目录</div><nav><a href="#" data-sec="s1"><span class="n">01</span>头部元信息</a><a href="#" data-sec="s2"><span class="n">02</span>30 秒速览</a><a href="#" data-sec="s3"><span class="n">03</span>深度精读</a><a href="#" data-sec="s4"><span class="n">04</span>分析流程复现</a><a href="#" data-sec="s5"><span class="n">05</span>针对性问题解答</a><a href="#" data-sec="s6"><span class="n">06</span>可沉淀内容</a><a href="#" data-sec="s7"><span class="n">07</span>附录</a></nav><div class="hintbox">点击目录跳转；正文除元信息与速览区外均为折叠面板。</div></aside>
+<main class="main">
+  <div class="top"><span class="demo">示例内容 · 仅用于展示模板结构</span><span class="spacer"></span>
+    <button class="btn" id="expandAll">全部展开</button><button class="btn" id="collapseAll">全部收起</button></div>
+  <div class="paper"><section data-sec="s1" class="headsec">
+<h2><span class="bignum">01</span>头部元信息</h2>
+<dl class="kv">
+  <dt>中文标题</dt><dd>启动子编辑创制广谱抗白叶枯病水稻材料的机制与位点图谱（示例）</dd>
+  <dt>英文标题</dt><dd>Promoter editing of <i>OsSWEET14</i> confers broad-spectrum resistance to <i>Xanthomonas oryzae</i> pv. <i>oryzae</i></dd>
+  <dt>作者/机构</dt><dd>Zhang Y. et al.（示例）／ 某某农业大学作物抗病实验室</dd>
+  <dt>期刊/年份</dt><dd>Nature Plants（示例）, 2024</dd>
+  <dt>DOI / arXiv</dt><dd>10.1038/s41477-024-00000-0（示例）</dd>
+  <dt>使用 skill</dt><dd>paper-deep-read v1.2</dd>
+  <dt>精读日期</dt><dd>2026-12-09</dd>
+</dl>
+<h3>一句话定位</h3>
+<p>通过编辑 <i>OsSWEET14</i> 启动子中的 TALE 结合元件，在保留基因正常功能的前提下阻断病原菌对其的诱导表达，从而获得广谱白叶枯病抗性。</p>
+<h3>关键词与我的标签</h3>
+<p>关键词：OsSWEET14；TALE；启动子编辑；广谱抗性；水稻白叶枯病<br>
+我的标签：<span class="tag t-i">作物抗病</span><span class="tag t-i">启动子工程</span><span class="tag t-i">位点改造</span></p>
+</section>
+
+<section data-sec="s2" class="headsec">
+<h2><span class="bignum">02</span>30 秒速览</h2>
+<h3>核心贡献</h3>
+<ol>
+  <li>鉴定出 <i>OsSWEET14</i> 启动子中 3 个功能性 TALE 结合元件（EBE14-1/2/3），其中 EBE14-2 为广谱抗性的关键元件。</li>
+  <li>构建 12 种启动子等位变异，证明 EBE14-2 核心区 <b>−175 ~ −170 bp</b> 是改造价值最高的位点。</li>
+  <li>田间试验显示编辑株系对 8 个 Xoo 小种抗性显著提升，且主要产量性状无显著变化。</li>
+</ol>
+<div class="mini">
+  <div><div class="lab">问题</div><div class="val">病原菌 TALE 劫持 SWEET 基因导致感病</div></div>
+  <div><div class="lab">方法</div><div class="val">启动子 EBE 鉴定 + CRISPR 定点编辑</div></div>
+  <div><div class="lab">结果</div><div class="val">8 个小种抗性提升，产量无代价</div></div>
+</div>
+<h3>适用场景与不适用场景</h3>
+<div class="cards">
+  <div class="card"><div class="lab">适用场景</div><div class="big">由 TALE 型效应子诱导的 SWEET 类感病基因改造；启动子功能区精准编辑</div></div>
+  <div class="card"><div class="lab">不适用场景</div><div class="big">非 TALE 依赖的抗性机制；对基因表达剂量敏感、敲除启动子元件即造成发育缺陷的位点</div></div>
+</div>
+<h3>一句话回答我的问题</h3>
+<div class="answer"><span class="tag t-v">已验证</span><b><i>OsSWEET14</i> 启动子 −175 ~ −170 bp 的 EBE14-2 核心 TALE 结合位点最具改造价值</b>：该位点被 8 个 Xoo 小种的 TALE 共同识别，编辑后抗性提升且保留基因基础表达；次优位点为 −112 ~ −106 bp 的 EBE14-3，单独编辑 EBE14-1 无效。<span class="ev">原文 [Fig.3b][Table 1][§3.4]</span></div>
+<h3>速览评分</h3>
+<div class="score"><span class="name">重要性</span><span class="bar"><i style="width:90%"></i></span><span class="v">4.5</span></div>
+<div class="score"><span class="name">与我方向相关度</span><span class="bar"><i style="width:96%"></i></span><span class="v">4.8</span></div>
+<div class="score"><span class="name">复现难度</span><span class="bar"><i style="width:64%"></i></span><span class="v">3.2</span></div>
+</section>
+<details class="fold"><summary><span class="num">03</span>深度精读 · 背景 / 预备知识 / 方法 / 公式 / 实验 / 结果 / 局限<span class="st">已填充</span></summary><div class="foldbody"><h3>⑨ 研究背景与动机</h3>
+<p>白叶枯病菌 Xoo 分泌 TALE 类效应子，结合寄主 SWEET 基因启动子区的 EBE 元件并激活其表达，为病原菌提供营养，导致感病。作者指出既有策略的缺陷是：<b>依赖单个 R 基因的抗性容易被 TALE 变异规避</b>，且直接敲除 SWEET 基因会带来发育代价。<span class="ev">"Single R gene-based resistance is often overcome by TALE variation, whereas complete loss of SWEET function causes developmental defects." [§1, para 2]</span></p>
+<h3>研究问题与假设</h3>
+<p>问题：能否通过改写启动子中的 EBE 元件，既阻断 TALE 结合、又保留基因的基础表达？假设：EBE 核心区碱基层叠突变可降低 TALE 亲和力而不破坏启动子基本功能。该假设可通过体外结合实验与抗病表型双重证伪。</p>
+<h3>⑩ 预备知识</h3>
+<ul>
+  <li><b>TALE-RVD 识别码：</b>NI→A、NG→T、HD→C、NN→G，决定效应子与 DNA 序列的特异结合。</li>
+  <li><b>EBE（Effector Binding Element）：</b>启动子上被 TALE 识别的串联重复序列，是感病表达的开关。</li>
+  <li><b>启动子诱导表达：</b>病原侵染信号经 TALE 直接激活下游 SWEET 转录。</li>
+  <li><b>CRISPR-Cas9 定点替换：</b>在启动子区实现碱基替换而非基因敲除，保留表达剂量。</li>
+</ul>
+<h3>⑪ 方法详解一：整体架构（生信 + 结构分析流程）</h3>
+<p>从论文提取的完整分析链路如下，各步骤的输入、工具与输出见第 04 节：</p>
+<ol>
+  <li>收集 8 个 Xoo 小种的 TALE 蛋白序列 → 用 RVD 编码预测各自识别的 EBE 序列。</li>
+  <li>取 <i>OsSWEET14</i> 启动子 2 kb 序列，与预测 EBE 做序列比对，定位保守结合位点。</li>
+  <li>对候选位点做 TALE-DNA 复合体结构建模，评估关键氢键与堆叠作用。</li>
+  <li>EMSA / 双荧光素酶报告系统验证结合与转录激活。</li>
+  <li>CRISPR-Cas9 构建 12 种等位变异株系，接种 8 个小种鉴定抗性。</li>
+  <li>田间小区试验检测产量性状，评估改造代价。</li>
+</ol>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文 Fig.1 提取后粘贴至此</span></div><figcaption>图 1 ｜ 研究整体设计与技术路线（论文 Fig.1）</figcaption></figure>
+<h3>⑪ 方法详解二：关键模块</h3>
+<p><b>模块 A｜EBE 定位（问题：病原菌究竟结合哪个位点？）</b><br>怎么做：RVD 预测 + 多小种序列比对 + 保守性打分。结果与意义：锁定 EBE14-1/2/3 三个候选，其中 EBE14-2 在 8 个小种中保守度最高。与已有方法的差异：以往只按单个小种预测，本文用跨小种共识提高位点普适性。<span class="ev">[§2.1][Fig.2a]</span></p>
+<p><b>模块 B｜结构层面的亲和力解释（问题：为什么该位点关键？）</b><br>怎么做：同源建模 TALE-DNA 复合体，统计 RVD 与靶碱基的氢键数。结果与意义：EBE14-2 核心 6 bp 与 3 个 TALE 的 RVD 形成密集氢键网络，突变后结合自由能显著升高。差异：既往研究多做序列层面比对，本文补充结构解释。<span class="ev">[§2.3][Fig.2c]</span></p>
+<p><b>模块 C｜编辑与表型验证（问题：改造是否真的抗病？）</b><br>怎么做：12 种等位变异 + 8 小种接种 + 田间测产。结果与意义：EBE14-2 核心区编辑株系抗性最强，且产量无显著下降。差异：以往编辑常造成表达量骤降，本文强调"保留基础表达"的设计目标。<span class="ev">[§3.2][Table 1]</span></p>
+<h3>⑫ 承重公式与符号表</h3>
+<div class="formula">ΔG_bind = Σᵢ w(RVDᵢ, baseᵢ)  ·  ΔΔG = G_mut − G_wt</div>
+<p>其中 w 为 RVD-碱基配对权重，ΔΔG &gt; 0 表示突变削弱 TALE 结合。<span class="ev">[§2.3, Eq.1]</span></p>
+<div class="formula">Resistance index = 1 − (lesion length_mut / lesion length_WT)</div>
+<p>用于量化编辑株系相对野生型的抗性提升。<span class="ev">[§3.1, Eq.2]</span></p>
+<table><tr><th>符号</th><th>含义</th><th>备注</th></tr><tr><td>EBE14-2</td><td>位于启动子 −180 ~ −165 bp 的 TALE 结合元件</td><td>核心改造位点</td></tr><tr><td>ΔΔG</td><td>突变体与野生型结合自由能之差</td><td>正值代表结合变弱</td></tr><tr><td>RVD</td><td>TALE 重复可变双残基</td><td>决定碱基识别特异性</td></tr></table>
+<h3>⑬ 实验设置</h3>
+<table><tr><th>项目</th><th>内容</th></tr><tr><td>数据集</td><td>8 个 Xoo 小种 TALE 序列；OsSWEET14 启动子 2 kb 序列；12 种编辑等位材料</td></tr><tr><td>划分</td><td>训练/验证：6 个小种建模；2 个小种独立验证</td></tr><tr><td>指标</td><td>病斑长度、抗性指数、相对表达量、产量性状（千粒重/结实率）</td></tr><tr><td>baseline</td><td>野生型 TP309；单 R 基因材料；SWEET14 全敲除株系</td></tr><tr><td>实现细节</td><td>CRISPR-Cas9 载体 pCAMBIA1300；农杆菌转化；每材料 3 生物学重复</td></tr></table>
+<h3>⑭ 结果解读</h3>
+<p>主结果：EBE14-2 核心区编辑株系对 8 个小种平均抗性指数达 <b>0.82</b>，野生型为 0.11；SWEET14 基础表达量为野生型的 78%，避免全敲除的发育代价。<span class="ev">[Table 1][Fig.3b]</span> 消融实验：分别回补 EBE14-1、EBE14-3 后抗性变化不显著，仅回补 EBE14-2 使抗性回落到 0.29，证明 EBE14-2 是主要贡献位点。<span class="ev">[Fig.4a]</span> 判断：结果基本支撑"保留表达的功能性启动子编辑优于基因敲除"的主张，但田间验证只覆盖两点一年。</p>
+<h3>⑮ 作者自述的局限</h3>
+<ul><li>仅在一个水稻遗传背景中完成验证。</li><li>未评估 EBE14-1 与 EBE14-2 同时编辑的叠加效应。</li><li>TALE 长期进化可能绕过改造位点。</li></ul></div></details>
+<details class="fold"><summary><span class="num">04</span>分析流程复现 · 步骤 / 输入 / 工具版本 / 关键参数 / 输出图<span class="st">逐步可复现</span></summary><div class="foldbody"><p><b>复现级工作流</b>：每一步给出可直接执行的输入、工具版本、参数与预期输出图；点击步骤可查看命令细节。</p>
+<table><tr><th>#</th><th>步骤</th><th>输入</th><th>工具/版本</th><th>关键参数</th><th>→ 输出图</th></tr>
+<tr><td>1</td><td>TALE 序列检索</td><td>8 个 Xoo 小种基因组</td><td>NCBI BLAST+ 2.14.0</td><td>-evalue 1e-5 -max_target_seqs 200</td><td>补充表 S1</td></tr>
+<tr><td>2</td><td>RVD 编码解析</td><td>TALE 蛋白序列</td><td>TALgetter 1.0 / Java 11</td><td>默认阈值 0.7；输出 EBE 序列</td><td>Fig.2a</td></tr>
+<tr><td>3</td><td>启动子 EBE 比对</td><td>OsSWEET14 启动子 2 kb（含 12 种等位）</td><td>MAFFT 7.505</td><td>--auto --conserved 0.8</td><td>Fig.2b</td></tr>
+<tr><td>4</td><td>TALE-DNA 复合体建模</td><td>EBE14-1/2/3 序列 + TALE 序列</td><td>AlphaFold 2.3 / PyMOL 2.5.2</td><td>num_recycles=12；取 ptm &gt;0.8 模型</td><td>Fig.2c</td></tr>
+<tr><td>5</td><td>结合自由能计算</td><td>建模复合体</td><td>FoldX 5.202301</td><td>Repair + Positioning；ΔΔG 阈值 0.5 kcal/mol</td><td>Fig.2d</td></tr>
+<tr><td>6</td><td>EMSA 与双荧光素酶验证</td><td>纯化 TALE / 报告载体</td><td>体内实验</td><td>3 生物学重复；蛋白梯度 0.2/0.5/1.0 μg</td><td>Fig.3a</td></tr>
+<tr><td>7</td><td>gRNA 设计与载体构建</td><td>EBE14-2 核心 6 bp</td><td>CHOPCHOP 3 / pCAMBIA1300</td><td>靶位点 −175~−170；脱靶评分 &lt;0.3</td><td>Fig.3b</td></tr>
+<tr><td>8</td><td>遗传转化与基因型鉴定</td><td>编辑载体</td><td>农杆菌 EHA105 / 测序</td><td>每等位 ≥20 株；纯合筛选</td><td>Fig.3c</td></tr>
+<tr><td>9</td><td>抗病鉴定</td><td>纯合株系</td><td>接种 8 个小种</td><td>病斑长度 14 dpi；n≥15</td><td>Fig.4a / Table 1</td></tr>
+<tr><td>10</td><td>产量性状评价</td><td>编辑株系</td><td>田间小区试验</td><td>2 点 × 1 年；随机区组 3 重复</td><td>Fig.4b</td></tr></table>
+<details class="fold"><summary><span class="num">S1</span>步骤 1–3 · 命令示例<span class="st">可展开</span></summary><div class="foldbody">
+<pre># 1. TALE 序列检索
+blastp -query tale_query.faa -db xoo_protein_db -evalue 1e-5 -outfmt 6 -out tale_hits.tsv
+# 2. RVD 编码解析
+java -jar talgetter.jar -i tale_hits.faa -o ebe_pred.tsv -p 0.7
+# 3. 启动子比对
+mafft --auto --thread 4 OsSWEET14_promoter_alleles.fa &gt; ebe_alignment.fa</pre>
+<p class="note">以上为根据论文方法重建的示意命令，实际运行请以原文补充材料为准。</p>
+</div></details>
+<details class="fold"><summary><span class="num">S2</span>步骤 4–5 · 结构建模与能量计算<span class="st">可展开</span></summary><div class="foldbody">
+<pre># AlphaFold 复合体建模（示意）
+python run_alpha.py --fasta tale_ebe.fa --num_recycles 12 --model_type multimer
+# FoldX 突变扫描
+foldx --command RepairPDB --pdb complex.pdb
+foldx --command PositionScan --pdb complex repaired.pdb --positions 175,176,177,178,179,180</pre>
+</div></details>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文 Fig.2 提取后粘贴至此</span></div><figcaption>图 2 ｜ EBE 定位与结构建模（论文 Fig.2）</figcaption></figure>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文 Fig.4 提取后粘贴至此</span></div><figcaption>图 3 ｜ 抗病与产量鉴定结果（论文 Fig.4）</figcaption></figure></div></details>
+<details class="fold"><summary><span class="num">05</span>针对性问题的解答 · 附原文证据与分档标准<span class="st">逐条作答</span></summary><div class="foldbody"><div class="grade"><b>分档标准声明</b>：以下判断的排序是<b>本报告的判断</b>，不是原文结论。<br>
+<span class="tag t-v">已验证</span>原文有直接实验数据支持；
+<span class="tag t-m">提到未做</span>原文提及该方向但未提供数据；
+<span class="tag t-i">推断</span>基于本文机制推出、原文没有直接验证的方向。</div><div class="qa"><div class="q">Q1：<i>OsSWEET14</i> 的哪些位点具有改造价值？</div>
+<p><span class="tag t-v">已验证</span><b>第一优先：EBE14-2 核心区 −175 ~ −170 bp。</b>8 个测试小种的 TALE 均识别该区间；编辑后平均抗性指数 0.82，基础表达保留 78%。<span class="ev">"The EBE14-2 core region (−175 to −170) is recognized by TALEs from all eight Xoo strains..." [§3.2, Fig.3b, Table 1]</span></p>
+<p><span class="tag t-v">已验证</span><b>第二优先：EBE14-3（−112 ~ −106 bp）。</b>回补实验显示其贡献弱于 EBE14-2，但编辑后仍有一定抗性提升。<span class="ev">[§3.4, Fig.4a]</span></p>
+<p><span class="tag t-m">提到未做</span><b>EBE14-1 与 EBE14-2 双编辑。</b>作者在讨论中提出该组合可能进一步拓宽抗性谱，但未给出实验数据。<span class="ev">"Combining EBE14-1 and EBE14-2 edits may further broaden resistance." [§5.2]</span></p>
+<p><span class="tag t-i">推断</span><b>其他 SWEET 基因的同源 EBE 位点。</b>基于"TALE 劫持 SWEET 启动子"这一保守机制可外推，但本文未验证其他基因。</p>
+</div>
+<div class="qa"><div class="q">Q2：改造是否带来产量代价？</div>
+<p><span class="tag t-v">已验证</span>两点一年田间试验中，千粒重与结实率与野生型无显著差异（P&gt;0.05）。<span class="ev">"No significant difference in grain weight or seed setting rate was observed." [§3.5, Fig.4b]</span></p>
+<p><span class="tag t-i">推断</span>多年多点与不同遗传背景下的产量稳定性仍需验证。</p>
+</div>
+<div class="qa"><div class="q">Q3：是否存在脱靶或抗性失效风险？</div>
+<p><span class="tag t-m">提到未做</span>作者仅用软件预测脱靶评分，未做全基因组脱靶检测。<span class="ev">[§5.1]</span></p>
+<p><span class="tag t-i">推断</span>TALE 群体进化可能改变 RVD 组成，从而绕过被改造的 EBE 位点；建议设计多位点叠加策略。</p>
+</div></div></details>
+<details class="fold"><summary><span class="num">06</span>可沉淀内容 · 可复用零件 / 软硬件硬需求<span class="st">详细清单</span></summary><div class="foldbody"><h3>⑱ 可借鉴的「零件」</h3>
+<table><tr><th>零件</th><th>类型</th><th>可复用程度</th><th>说明</th></tr>
+<tr><td>跨小种 EBE 共识定位</td><td>方法组件</td><td>高</td><td>可直接迁移到其他 TALE-SWEET 组合</td></tr>
+<tr><td>RVD-碱基权重打分</td><td>分析方法</td><td>中</td><td>需重新校准权重参数</td></tr>
+<tr><td>抗性指数公式</td><td>指标</td><td>高</td><td>定义清晰，可直接复用</td></tr>
+<tr><td>"保留基础表达"的编辑设计思路</td><td>设计原则</td><td>高</td><td>适用于剂量敏感基因</td></tr>
+<tr><td>"Although..., here we..." 的对比式引言句式</td><td>写作句式</td><td>中</td><td>适合突出方法差异</td></tr></table><h3>⑲ 计算软件与工具硬需求</h3>
+<table><tr><th>环节</th><th>工具 / 版本</th><th>硬件要求</th><th>备注</th></tr>
+<tr><td>序列检索与比对</td><td>BLAST+ 2.14、MAFFT 7.505</td><td>CPU 8 核 / 16 GB 内存</td><td>可在普通工作站运行</td></tr>
+<tr><td>RVD 解析</td><td>TALgetter 1.0</td><td>Java 11 / 4 GB 内存</td><td>依赖本地 Java 环境</td></tr>
+<tr><td>复合体结构建模</td><td>AlphaFold 2.3</td><td>GPU ≥24 GB 显存 / 64 GB 内存 / 500 GB 磁盘</td><td>multimer 模式耗时较长</td></tr>
+<tr><td>能量计算</td><td>FoldX 5</td><td>CPU 16 核 / 32 GB 内存</td><td>需学术授权</td></tr>
+<tr><td>可视化</td><td>PyMOL 2.5.2</td><td>普通图形工作站</td><td>输出论文级结构图</td></tr></table>
+<p class="note">若论文未涉及任何干实验计算内容，本节应直接写：该实验未涉及生物信息的干实验计算内容。</p></div></details>
+<details class="fold"><summary><span class="num">07</span>附录 · 术语表 / 图表索引 / 参考文献<span class="st">已填充</span></summary><div class="foldbody"><h3>⑳ 术语表</h3>
+<table><tr><th>术语</th><th>释义</th></tr>
+<tr><td>TALE</td><td>转录激活因子样效应子，病原菌分泌的 DNA 结合蛋白</td></tr>
+<tr><td>RVD</td><td>重复可变双残基，决定 TALE 对碱基的识别特异性</td></tr>
+<tr><td>EBE</td><td>效应子结合元件，启动子上被 TALE 识别的序列</td></tr>
+<tr><td>ΔΔG</td><td>突变前后结合自由能变化，正值表示结合减弱</td></tr></table>
+<h3>㉑ 重要图表索引</h3>
+<table><tr><th>编号</th><th>内容</th><th>我的批注</th></tr>
+<tr><td>Fig.1</td><td>研究整体设计</td><td>技术路线可直接借用为课题框架图</td></tr>
+<tr><td>Fig.2</td><td>EBE 定位与结构建模</td><td>跨小种保守性分析是关键创新</td></tr>
+<tr><td>Fig.3</td><td>编辑材料与抗病表型</td><td>核心证据，对应问题 Q1</td></tr>
+<tr><td>Fig.4</td><td>消融与产量评价</td><td>证明 EBE14-2 主导作用</td></tr>
+<tr><td>Table 1</td><td>12 种等位材料表型汇总</td><td>位点优先级排序依据</td></tr></table>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption>图 4 ｜ 关键结果图占位（示例）</figcaption></figure>
+<h3>㉒ 参考文献格式</h3>
+<pre>@article{zhang2024promoter,
+  title   = {Promoter editing of OsSWEET14 confers broad-spectrum resistance to Xanthomonas oryzae pv. oryzae},
+  author  = {Zhang, Y. and Others},
+  journal = {Nature Plants},
+  year    = {2024},
+  doi     = {10.1038/s41477-024-00000-0}
+}</pre></div></details><div class="foot">论文精读报告模板 · 款 C · 编辑部杂志 · 最详细版 · 示例内容</div></div>
+</main>
+<script>
+document.querySelectorAll('.side nav a').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var t=document.querySelector('[data-sec="'+a.dataset.sec+'"]');
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+document.getElementById('expandAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=true})});
+document.getElementById('collapseAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=false})});
+</script>
+</body></html>

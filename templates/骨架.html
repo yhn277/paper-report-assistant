@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文精读报告 · 款 C · 编辑部杂志</title>
+<style>
+:root{
+  --bg:#F3EDDF; --paper:#FFFCF5; --panel:#FBF6E9; --side-bg:#F8F2E4;
+  --line:#E4D9C2; --ink:#3A342A; --ink2:#6E6556; --muted:#978D79;
+  --accent:#9C7538; --accent-soft:#EFE2C7; --chip-bg:#F3E7CE;
+  --fold-bg:#FFFDF8; --th-bg:#F5EDD9; --code-bg:#F8F2E4;
+  --answer-bg:#F6EFDD; --ph-bg:#FAF5E9; --bar-bg:#EFE7D5; --demo-bg:#FBF4E4;
+  --red:#B24A3C; --red-bg:#FAEAE5; --green:#55795A; --green-bg:#EAF1E8;
+  --amber:#9A7426; --amber-bg:#F7EED4; --blue:#55728F; --blue-bg:#E9EFF4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14.5px;line-height:1.8}
+a{color:inherit}
+.side{position:fixed;left:0;top:0;bottom:0;width:246px;background:var(--side-bg);border-right:1px solid var(--line);padding:24px 16px;overflow-y:auto;z-index:10}
+.brand{font-size:16px;font-weight:650;letter-spacing:.5px;padding:0 10px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px;margin-top:2px}
+.navcap{font-size:11px;color:var(--muted);letter-spacing:1.5px;padding:8px 10px 6px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:13.5px;color:var(--ink2);margin-bottom:2px}
+.side nav a:hover{background:var(--accent-soft);color:var(--ink)}
+.side nav a .n{font-size:11px;color:var(--accent);background:var(--chip-bg);border-radius:5px;padding:1px 5px;min-width:25px;text-align:center}
+.modebox{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.modebox a{display:block;padding:7px 10px;border-radius:7px;text-decoration:none;font-size:12.5px;color:var(--ink2);margin-bottom:3px}
+.modebox a:hover{background:var(--accent-soft)}
+.modebox a.cur{background:var(--accent);color:#fff}
+.hintbox{margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.6;padding:0 10px}
+.main{margin-left:246px;min-height:100vh;padding:0 34px 70px}
+.top{position:sticky;top:0;z-index:8;background:#F3EDDF;border-bottom:1px solid var(--line);margin:0 -34px;padding:12px 34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px}
+.mbtn{padding:5px 13px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink2);font-size:12.5px;cursor:pointer;font-family:inherit}
+.mbtn.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+.top .spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink2);border-radius:20px;padding:5px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--accent-soft)}
+.demo{font-size:11.5px;color:var(--accent);border:1px dashed #D7C39A;padding:2px 9px;border-radius:20px;background:var(--demo-bg)}
+.paper{max-width:940px;margin:26px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 38px 44px}
+.panel{display:none}
+.panel.active{display:block}
+h1{font-size:25px;line-height:1.4;margin:0 0 6px;font-weight:650}
+h2{font-size:18px;margin:0 0 14px;font-weight:650;padding-bottom:9px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;margin:20px 0 8px;font-weight:650;color:var(--accent)}
+p{margin:7px 0}
+.sec,.headsec{scroll-margin-top:70px}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.card .lab{font-size:11px;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
+.card .big{font-size:14px;font-weight:600;line-height:1.65}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mini div{background:var(--panel);border-radius:10px;padding:11px 13px;border:1px solid var(--line)}
+.mini .lab{font-size:11px;color:var(--muted)}
+.mini .val{font-size:13px;margin-top:3px}
+.answer{background:var(--answer-bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;padding:13px 17px;margin:14px 0}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;margin-right:5px;vertical-align:middle}
+.t-v{background:var(--red-bg);color:var(--red);border:1px solid #EBC7BF}
+.t-m{background:var(--amber-bg);color:var(--amber);border:1px solid #E8D8AE}
+.t-i{background:var(--blue-bg);color:var(--blue);border:1px solid #CAD9E4}
+.ev{color:var(--red);background:var(--red-bg);border-left:2px solid var(--red);padding:1px 7px;border-radius:0 4px 4px 0;font-size:13px}
+details.fold{border:1px solid var(--line);border-radius:11px;margin:11px 0;background:var(--fold-bg);overflow:hidden}
+details.fold[open]{border-color:#D8C8A6}
+details.fold>summary{list-style:none;cursor:pointer;padding:13px 17px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:14px;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover{background:var(--panel)}
+details.fold>summary::before{content:"";width:0;height:0;border-left:5px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .2s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold>summary .num{font-size:11px;color:var(--accent);background:var(--chip-bg);border-radius:5px;padding:2px 7px;font-weight:500}
+details.fold>summary .st{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 9px}
+.foldbody{padding:4px 20px 20px;border-top:1px dashed var(--line)}
+.note{font-size:12px;color:var(--muted);background:var(--panel);border-radius:7px;padding:8px 12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12.8px;margin:12px 0}
+th{background:var(--th-bg);text-align:left;padding:8px 10px;border:1px solid var(--line);font-weight:600;color:var(--ink2)}
+td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--fold-bg)}
+.fig{margin:16px 0}
+.ph{border:1.5px dashed #D3C09A;background:var(--ph-bg);border-radius:10px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:12px;gap:3px}
+.ph .ic{font-size:21px;color:var(--accent);line-height:1}
+figcaption{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}
+.formula,.pb{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:"Cambria Math",Consolas,serif;font-size:13px;margin:8px 0;overflow-x:auto}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:11.5px;line-height:1.6;overflow-x:auto;margin:8px 0;font-family:Consolas,Monaco,monospace}
+.score{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:12.5px}
+.score .name{width:110px;color:var(--ink2)}
+.bar{flex:1;height:7px;background:var(--bar-bg);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.score .v{width:26px;color:var(--muted);font-size:11.5px}
+ul,ol{margin:7px 0;padding-left:22px}
+li{margin:4px 0}
+.grade{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 15px;font-size:12.5px;margin:12px 0}
+.grade b{color:var(--accent)}
+.qa{border-left:3px solid var(--line);padding-left:14px;margin:18px 0}
+.qa .q{font-weight:600;margin-bottom:6px}
+hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
+.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+@media(max-width:860px){.side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}.main{margin-left:0;padding:0 16px 50px}.top{margin:0 -16px;padding:10px 16px}.paper{padding:22px 18px}.cards,.mini{grid-template-columns:1fr}}
+@media print{.side,.top{display:none}.main{margin:0;padding:0}.paper{border:0;max-width:none}.panel{display:block!important}details.fold{break-inside:avoid}}
+
+
+:root{--bg:#F4EEE0;--paper:#FFFAEE;--panel:#F1E7D2;--side-bg:#5A4E3C;--line:#D8C8A6;--ink:#2E2A22;--ink2:#635A48;--muted:#8F846C;--accent:#8C3F36;--accent-soft:#EEDCD2;--chip-bg:#EFE2CC;--fold-bg:#FFFDF7;--th-bg:#EFE4CE;--code-bg:#F2E9D6;--answer-bg:#F7E9DC;--ph-bg:#F5EDDA;--bar-bg:#E7DBC3;--demo-bg:#F0E3D0;--red:#A33A32;--red-bg:#F6E2DC;--green:#4E7151;--green-bg:#E9F1E7;--amber:#9A7426;--amber-bg:#F6EED6;--blue:#4F6D8A;--blue-bg:#E8EFF5}
+.side{background:var(--side-bg);color:#F4EEE0;border-right:0}
+.side .brand{border-bottom-color:#76664E;color:#FFF8EA}
+.side .navcap{color:#C9B99C}
+.side nav a{color:#E8DFCE}
+.side nav a:hover{background:#75664F;color:#fff}
+.side nav a .n{background:#76664E;color:#F5E8D0}
+.side .modebox{border-top-color:#76664E}
+.side .modebox a{color:#E8DFCE}
+.side .modebox a.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.side .hintbox{color:#C9B99C}
+.top{background:rgba(244,238,224,.95)}
+.paper{border:0;border-top:7px solid var(--accent);border-radius:0;padding:34px 42px 48px;box-shadow:0 8px 26px rgba(80,60,40,.08)}
+h1{font-family:"Songti SC",Georgia,serif;font-size:32px;line-height:1.3;letter-spacing:1px}
+h2{font-family:"Songti SC",Georgia,serif;font-size:21px;border-bottom:0;border-top:2px solid var(--ink);padding-top:10px}
+.bignum{display:inline-block;font-family:Georgia,serif;font-size:40px;color:var(--accent);line-height:1;margin-right:10px;vertical-align:-4px}
+details.fold{border-radius:0;border:0;border-left:4px solid var(--accent)}
+details.fold>summary{padding-left:14px}
+.card,.mini div{border-radius:0;border-left:3px solid var(--accent)}
+.tag{border-radius:2px}
+.answer{border-radius:0;background:#F9E9DE}
+.qa{border-left-color:var(--accent)}
+.ph{border-radius:0}
+
+.ph-var{background:#F1E0D6;color:#8C3F36;padding:0 5px;border-radius:3px;font-size:12px}
+.ph-row{font-size:12px;color:#8F846C;background:#F1E7D2;padding:8px 12px}</style>
+</head>
+<body>
+<aside class="side"><div class="brand">论文精读报告<small>PAPER DEEP-READ REPORT</small></div><div class="navcap">报告目录</div><nav><a href="#" data-sec="s1"><span class="n">01</span>头部元信息</a><a href="#" data-sec="s2"><span class="n">02</span>30 秒速览</a><a href="#" data-sec="s3"><span class="n">03</span>深度精读</a><a href="#" data-sec="s4"><span class="n">04</span>分析流程复现</a><a href="#" data-sec="s5"><span class="n">05</span>针对性问题解答</a><a href="#" data-sec="s6"><span class="n">06</span>可沉淀内容</a><a href="#" data-sec="s7"><span class="n">07</span>附录</a></nav><div class="hintbox">点击目录跳转；正文除元信息与速览区外均为折叠面板。</div></aside>
+<main class="main">
+  <div class="top"><span class="demo">模板骨架 · 变量占位</span><span class="spacer"></span>
+    <button class="btn" id="expandAll">全部展开</button><button class="btn" id="collapseAll">全部收起</button></div>
+  <div class="paper"><section id="s1" class="headsec">
+<h2>01 · 头部元信息</h2>
+<dl class="kv">
+  <dt>中文标题</dt><dd><span class="ph-var">{{p_title_cn}}</span></dd>
+  <dt>英文标题</dt><dd><span class="ph-var">{{p_title_en}}</span></dd>
+  <dt>作者/机构</dt><dd><span class="ph-var">{{p_authors}}</span> ／ <span class="ph-var">{{p_affiliation}}</span></dd>
+  <dt>期刊/年份</dt><dd><span class="ph-var">{{p_venue}}</span>, <span class="ph-var">{{p_year}}</span></dd>
+  <dt>DOI / arXiv</dt><dd><span class="ph-var">{{p_doi}}</span></dd>
+  <dt>使用 skill</dt><dd><span class="ph-var">{{skill_name}}</span></dd>
+  <dt>精读日期</dt><dd><span class="ph-var">{{read_date}}</span></dd>
+</dl>
+<h3>一句话定位</h3>
+<p><span class="ph-var">{{oneline_position}}</span></p>
+<h3>关键词与我的标签</h3>
+<p>关键词：<span class="ph-var">{{keywords}}</span><br>我的标签：<span class="ph-var">{{my_tags}}</span></p>
+</section>
+
+<section id="s2" class="headsec">
+<h2>02 · 30 秒速览</h2>
+<h3>核心贡献</h3>
+<ol><li><span class="ph-var">{{contrib_1}}</span></li><li><span class="ph-var">{{contrib_2}}</span></li><li><span class="ph-var">{{contrib_3}}</span></li></ol>
+<div class="mini">
+  <div><div class="lab">问题</div><div class="val"><span class="ph-var">{{triad_problem}}</span></div></div>
+  <div><div class="lab">方法</div><div class="val"><span class="ph-var">{{triad_method}}</span></div></div>
+  <div><div class="lab">结果</div><div class="val"><span class="ph-var">{{triad_result}}</span></div></div>
+</div>
+<h3>适用场景与不适用场景</h3>
+<div class="cards">
+  <div class="card"><div class="lab">适用场景</div><div class="big"><span class="ph-var">{{use_case}}</span></div></div>
+  <div class="card"><div class="lab">不适用场景</div><div class="big"><span class="ph-var">{{not_use_case}}</span></div></div>
+</div>
+<h3>一句话回答我的问题</h3>
+<div class="answer"><span class="tag t-v">已验证</span><b><span class="ph-var">{{answer_short}}</span></b><span class="ev"><span class="ph-var">{{answer_evidence}}</span></span></div>
+<h3>速览评分</h3>
+<div class="score"><span class="name">重要性</span><span class="bar"><i style="width:{{score_importance_pct}}%"></i></span><span class="v">{{score_importance}}</span></div>
+<div class="score"><span class="name">与我方向相关度</span><span class="bar"><i style="width:{{score_relevance_pct}}%"></i></span><span class="v">{{score_relevance}}</span></div>
+<div class="score"><span class="name">复现难度</span><span class="bar"><i style="width:{{score_repro_pct}}%"></i></span><span class="v">{{score_repro}}</span></div>
+</section>
+
+<details class="fold"><summary><span class="num">03</span>深度精读 · 背景 / 预备知识 / 方法 / 公式 / 实验 / 结果 / 局限<span class="st">已填充</span></summary><div class="foldbody">
+<h3>⑨ 研究背景与动机</h3><p><span class="ph-var">{{bg_motivation}}</span></p>
+<h3>研究问题与假设</h3><p><span class="ph-var">{{rq_hypothesis}}</span></p>
+<h3>⑩ 预备知识</h3><ul><span class="ph-var">{{prereq_list}}</span></ul>
+<h3>⑪ 方法详解一：整体架构（生信 + 结构分析流程）</h3><ol><span class="ph-var">{{workflow_list}}</span></ol>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig1_caption}}</span></figcaption></figure>
+<h3>⑪ 方法详解二：关键模块</h3>
+<p><b>模块 A</b><br><span class="ph-var">{{module_A}}</span></p>
+<p><b>模块 B</b><br><span class="ph-var">{{module_B}}</span></p>
+<p><b>模块 C</b><br><span class="ph-var">{{module_C}}</span></p>
+<h3>⑫ 承重公式与符号表</h3>
+<div class="formula"><span class="ph-var">{{formula_1}}</span></div><p><span class="ph-var">{{formula_1_note}}</span></p>
+<div class="formula"><span class="ph-var">{{formula_2}}</span></div><p><span class="ph-var">{{formula_2_note}}</span></p>
+<span class="ph-var">{{symbol_table}}</span>
+<h3>⑬ 实验设置</h3><span class="ph-var">{{exp_setup}}</span>
+<h3>⑭ 结果解读</h3><p><span class="ph-var">{{main_results}}</span></p><p><span class="ph-var">{{ablation}}</span></p>
+<h3>⑮ 作者自述的局限</h3><ul><span class="ph-var">{{author_limits}}</span></ul>
+</div></details>
+
+<details class="fold"><summary><span class="num">04</span>分析流程复现 · 步骤 / 输入 / 工具版本 / 关键参数 / 输出图<span class="st">逐步可复现</span></summary><div class="foldbody">
+<p><b>复现级工作流</b>：每一步给出输入、工具版本、参数与预期输出图。</p>
+<span class="ph-var">{{workflow_table}}</span>
+<details class="fold"><summary><span class="num">S1</span>步骤 1–3 · 命令示例<span class="st">可展开</span></summary><div class="foldbody"><pre><span class="ph-var">{{cmd_block_1}}</span></pre></div></details>
+<details class="fold"><summary><span class="num">S2</span>步骤 4–5 · 结构建模与能量计算<span class="st">可展开</span></summary><div class="foldbody"><pre><span class="ph-var">{{cmd_block_2}}</span></pre></div></details>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig2_caption}}</span></figcaption></figure>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig3_caption}}</span></figcaption></figure>
+</div></details>
+
+<details class="fold"><summary><span class="num">05</span>针对性问题的解答 · 附原文证据与分档标准<span class="st">逐条作答</span></summary><div class="foldbody">
+<div class="grade"><b>分档标准声明</b>：以下判断的排序是<b>本报告的判断</b>，不是原文结论。<br>
+<span class="tag t-v">已验证</span>原文有直接实验数据支持；<span class="tag t-m">提到未做</span>原文提及该方向但未提供数据；<span class="tag t-i">推断</span>基于本文机制推出、原文没有直接验证的方向。</div>
+<span class="ph-var">{{qa_blocks}}</span>
+<p class="ph-row">每个问题块结构：&lt;div class="qa"&gt; → &lt;div class="q"&gt;问题&lt;/div&gt; → 每条答案以分档标签开头，原文证据放入 &lt;span class="ev"&gt; 并标注图号/章节。</p>
+</div></details>
+
+<details class="fold"><summary><span class="num">06</span>可沉淀内容 · 可复用零件 / 软硬件硬需求<span class="st">详细清单</span></summary><div class="foldbody">
+<h3>⑱ 可借鉴的「零件」</h3><span class="ph-var">{{reusable_table}}</span>
+<h3>⑲ 计算软件与工具硬需求</h3><span class="ph-var">{{hardware_table}}</span>
+<p class="note"><span class="ph-var">{{no_drylab_note}}</span></p>
+</div></details>
+
+<details class="fold"><summary><span class="num">07</span>附录 · 术语表 / 图表索引 / 参考文献<span class="st">已填充</span></summary><div class="foldbody">
+<h3>⑳ 术语表</h3><span class="ph-var">{{glossary_table}}</span>
+<h3>㉑ 重要图表索引</h3><span class="ph-var">{{figure_index_table}}</span>
+<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig4_caption}}</span></figcaption></figure>
+<h3>㉒ 参考文献格式</h3><pre><span class="ph-var">{{bibtex}}</span></pre>
+</div></details><div class="foot">论文精读报告模板骨架 · 款 C · 编辑部杂志</div></div>
+</main>
+<script>
+document.querySelectorAll('.side nav a').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var t=document.querySelector('[data-sec="'+a.dataset.sec+'"]');
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+document.getElementById('expandAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=true})});
+document.getElementById('collapseAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=false})});
+</script>
+</body></html>
