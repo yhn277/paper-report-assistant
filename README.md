@@ -79,7 +79,8 @@ paper-report-assistant/
 │   ├── resolve_paths.py           # 子 skill 与资产解析
 │   ├── fill_template.py           # 骨架 → 成品 HTML；--strict / --check
 │   ├── style_lint.py              # R1–R5 语体自检（--aws 追加套话审计）
-│   └── figure_diff.py             # 图注全集 vs 已检出 的差集校验
+│   ├── figure_diff.py             # 图注全集 vs 已检出 的差集校验
+│   └── package_skill.py           # 上架门禁：frontmatter 六项 + 目录层级 + 出 zip
 ├── references/
 │   ├── routing.md                 # T0 二分 / T1 / T2 / 禁止路由 / 降级
 │   ├── style-spec.md              # 语体规范（§1 原样内置，禁止改写）
@@ -112,6 +113,27 @@ paper-report-assistant/
 可用环境变量：`PRA_SKILLS_ROOT`、`PRA_ACADEMIC_WRITING_SKILLS`、`PRA_NATURE_PAPER_XRAY`、`PRA_PAPER_ANALYZER`、`PRA_SLIDE_MAKER`、`PRA_PYTHON`。
 
 改完用 `python scripts/resolve_paths.py` 复核；`--parser builtin` 可在没有 PyYAML 的机器上验证解析是否仍可用。
+
+---
+
+## 上架打包（开放平台）
+
+平台对 skill 包有两条硬规则，踩中任一条都会在解析阶段被打回：
+
+| 规则 | 要求 | 本包的处理 |
+|---|---|---|
+| 目录层级 | 只允许「根目录 / 一级目录 / 文件」，**三级目录直接失败** | 模板三件套平铺在 `templates/`，最深两级 |
+| frontmatter | 六项必填：`name`(kebab-case，须与目录名一致) / `display_name` / `display_name_en` / `description_zh` / `description_en` / `version` | 全部已填，`name: paper-report-assistant` |
+
+一条命令完成校验与打包（校验不过不会出包，避免把错的传上去）：
+
+```bash
+python scripts/package_skill.py              # 校验 + 出 zip（SKILL.md 在包根）
+python scripts/package_skill.py --check-only # 只校验
+python scripts/package_skill.py --with-folder # 平台要求外层再套一个同名文件夹时用
+```
+
+它会逐项打印六项 frontmatter 与目录层级，并顺手提示「半角冒号+空格」这类会让 YAML 解析失败的写法。
 
 ---
 

@@ -2,6 +2,7 @@
 name: paper-report-assistant
 display_name: 论文总结汇报助手
 display_name_en: Paper Report Assistant
+version: 1.0.0
 description_zh: >-
   读一篇论文，产出「能读的报告」或「能讲的 PPT」。一个入口先判断你要的是写作汇总还是组会汇报，
   再调度四个子 skill 完成：理解论文 → 按科研语体规范（证据挂载、禁用套话）写报告并套「编辑部杂志」
@@ -126,6 +127,7 @@ python <skill>/scripts/resolve_paths.py       # 看解析结果；--json 供上�
 | `scripts/fill_template.py` | 骨架 → 成品 HTML；`--strict` 强制 58 项全填；`--check` 校验 |
 | `scripts/style_lint.py` | R1–R5 自检；`--aws` 追加套话审计（参考级，不计硬问题） |
 | `scripts/figure_diff.py` | 图注全集 vs 已检出 的差集校验（防静默少图） |
+| `scripts/package_skill.py` | 上架前门禁：校验 frontmatter 六项与目录层级，通过后出 zip |
 
 ---
 
