@@ -55,6 +55,54 @@ def load_vars(tpl_text):
     return sorted(set(VAR_RE.findall(tpl_text)))
 
 
+PH_DIV = re.compile(r'<div class="ph">.*?</div>', re.S)
+PH_VAR_SPAN = re.compile(r'<span class="ph-var">(.*?)</span>', re.S)
+PH_ROW = re.compile(r'<p class="ph-row">.*?</p>', re.S)
+FOOT = re.compile(r'<div class="foot">.*?</div>', re.S)
+OLD_DEMO = '<span class="demo">模板骨架 · 变量占位</span>'
+FIG_CSS = 'img.figimg{width:100%;display:block;border:1px solid var(--line);background:#fff}\n'
+
+
+def to_data_uri(path):
+    """本地图片 → data URI（单文件 HTML 不依赖外部路径）。"""
+    import base64
+    import mimetypes
+    p = Path(path)
+    mime = mimetypes.guess_type(p.name)[0] or "image/png"
+    return "data:%s;base64,%s" % (mime, base64.b64encode(p.read_bytes()).decode("ascii"))
+
+
+def finalize(text, images=None, demo=None, footer=None):
+    """把"给编辑看的骨架"变成"给人读的成品"：
+       1) 拆掉 {{变量}} 外层的橙色高亮 span
+       2) 删掉填表提示行（.ph-row）
+       3) 按出现顺序把 .ph 虚线框换成真图（images: {"fig1": "path|datauri", ...}）
+       4) 顶栏徽标换成论文标识
+    """
+    text = PH_VAR_SPAN.sub(r"\1", text)
+    text = PH_ROW.sub("", text)
+    if demo:
+        text = text.replace(OLD_DEMO, '<span class="demo">%s</span>' % demo)
+    if images:
+        order = []
+
+        def repl(m):
+            order.append(1)
+            key = "fig%d" % len(order)
+            src = images.get(key)
+            if not src:
+                return m.group(0)
+            if not str(src).startswith("data:"):
+                src = to_data_uri(src)
+            return '<img class="figimg" alt="%s" src="%s">' % (key, src)
+
+        text = PH_DIV.sub(repl, text)
+    if footer:
+        text = FOOT.sub('<div class="foot">%s</div>' % footer, text, count=1)
+    text = text.replace("</style>", FIG_CSS + "</style>", 1)
+    return text
+
+
 def validate_html(text):
     """返回 (errors, warnings)。errors 必须为 0 才算可交付。"""
     errors, warnings = [], []
@@ -91,6 +139,12 @@ def main(argv=None):
     ap.add_argument("--list-vars", action="store_true")
     ap.add_argument("--strict", action="store_true", help="58 个变量必须全部填值")
     ap.add_argument("--escape", action="store_true", help="对所有值做 HTML 转义（禁用标签）")
+    ap.add_argument("--images", default="",
+                    help='按占位框顺序配图，如 "fig1=D:/f1.jpg;fig3=D:/f3.jpg"（自动转 data URI）')
+    ap.add_argument("--demo", help="顶栏徽标文字（通常写论文短名 + 期刊年份）")
+    ap.add_argument("--footer", help="页面底部那一行（约定在此处写『自检：命中 N 处，已改写。』）")
+    ap.add_argument("--no-finalize", action="store_true",
+                    help="保留骨架原样（高亮 span / 提示行 / 虚线框），仅供检查，不用于交付")
     args = ap.parse_args(argv)
 
     tpl_path = Path(args.template)
@@ -157,6 +211,13 @@ def main(argv=None):
         print("! 以下变量为空（将留空）: %s" % ", ".join(missing))
 
     out_text = VAR_RE.sub(lambda m: filled.get(m.group(1), ""), tpl)
+
+    images = {}
+    for pair in [x for x in args.images.split(";") if x.strip()]:
+        k, _, v = pair.partition("=")
+        images[k.strip()] = v.strip()
+    if not args.no_finalize:
+        out_text = finalize(out_text, images, args.demo, args.footer)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(out_text, encoding="utf-8")
