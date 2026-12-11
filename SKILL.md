@@ -124,7 +124,7 @@ python <skill>/scripts/resolve_paths.py       # 看解析结果；--json 供上�
 | `scripts/env_check.py` | 四层环境检测 + 阻塞/降级判定（`.sh` / `.ps1` 为壳） |
 | `scripts/install_deps.sh` / `.ps1` | 只装缺失依赖 + 系统依赖指引 + 装完复检 |
 | `scripts/resolve_paths.py` | 按 `paths.yaml` 解析子 skill 与资产 |
-| `scripts/fill_template.py` | 骨架 → 成品 HTML；`--strict` 强制 58 项全填；`--check` 校验 |
+| `scripts/fill_template.py` | 骨架 → 成品 HTML；`--strict` 全填、`--images` 配图、`--footer` 写自检行、`--check` 校验 |
 | `scripts/style_lint.py` | R1–R5 自检；`--aws` 追加套话审计（参考级，不计硬问题） |
 | `scripts/figure_diff.py` | 图注全集 vs 已检出 的差集校验（防静默少图） |
 | `scripts/package_skill.py` | 上架前门禁：校验 frontmatter 六项与目录层级，通过后出 zip |
