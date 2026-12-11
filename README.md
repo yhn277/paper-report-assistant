@@ -77,7 +77,7 @@ paper-report-assistant/
 │   ├── env_check.sh / .ps1        # bash / powershell 入口
 │   ├── install_deps.sh / .ps1     # 缺失依赖自动安装
 │   ├── resolve_paths.py           # 子 skill 与资产解析
-│   ├── fill_template.py           # 骨架 → 成品 HTML；--strict / --check
+│   ├── fill_template.py           # 骨架 → 成品 HTML；--strict / --check / --images / --footer
 │   ├── style_lint.py              # R1–R5 语体自检（--aws 追加套话审计）
 │   ├── figure_diff.py             # 图注全集 vs 已检出 的差集校验
 │   └── package_skill.py           # 上架门禁：frontmatter 六项 + 目录层级 + 出 zip
