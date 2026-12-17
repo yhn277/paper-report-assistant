@@ -4,7 +4,7 @@ description: 从研究论文生成中文精读报告、单文件 HTML、文献�
 metadata:
   display_name: 论文总结汇报助手
   display_name_en: Paper Report Assistant
-  version: 1.1.0
+  version: 1.1.1
   author: yhn277
   description_zh: 调度论文精读、证据复核与原图汇报，支持单独或同时交付报告和 PPT。
   description_en: Route a paper to an evidence-based report, a presentation with original figures and notes, or both.

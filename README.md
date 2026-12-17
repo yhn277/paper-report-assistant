@@ -5,7 +5,9 @@
 
 ---
 
-## 1.1.0 双任务调度
+## 1.1.1 双任务调度
+
+1.1.1 只修开放平台打包（顶层 frontmatter、包根 SKILL.md、示例条数与引号），功能与 1.1.0 相同。
 
 把源码目录命名为 `paper-report-assistant` 放到技能目录。Codex 直接读取源码版 SKILL.md。需要旧版平台顶层字段时用 package_skill.py 打包，脚本自动展开 metadata。子技能仍由用户单独安装，报告需要前三个，PPT 需要 slide-maker。宿主要求专用导出时按 SKILL.md 进行适配。
 

@@ -95,9 +95,10 @@ class Pipeline(unittest.TestCase):
                         "description_zh", "description_en", "version", "author",
                         "examples_zh", "examples_en"):
                 self.assertIn("\n%s: " % key, head)
-            self.assertIn("\nversion: 1.1.0\n", head)
+            src, _, _ = package.read_frontmatter(package.ROOT / "SKILL.md")
+            self.assertIn("\nversion: %s\n" % src["version"], head)
             self.assertIn('examples_zh: ["', head)
             data, _, err = package.read_frontmatter_from_text(skill)
             self.assertIsNone(err)
-            self.assertEqual(data["version"], "1.1.0")
+            self.assertEqual(data["version"], src["version"])
             self.assertEqual(len(data["examples_zh"]), 3)
