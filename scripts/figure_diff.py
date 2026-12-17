@@ -30,7 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CAP_RE = re.compile(r"\b(?:Figure|FIGURE|Fig\.?)\s*([0-9]{1,2})\s*[.:：|]")
+CAP_RE = re.compile(r"(?im)^[ \t]*(?:Figure|Fig\.?|图)\s*([0-9]{1,2})\s*[.:：|]")
 NAME_RE = re.compile(r"(?:fig(?:ure)?[ _-]?)([0-9]{1,2})", re.IGNORECASE)
 
 
@@ -46,8 +46,8 @@ def read_pages(pdf: Path):
 
     if pymupdf is not None:
         try:
-            doc = pymupdf.open(str(pdf))
-            return [(i + 1, doc[i].get_text("text")) for i in range(doc.page_count)], "pymupdf"
+            with pymupdf.open(str(pdf)) as doc:
+                return [(i + 1, doc[i].get_text("text")) for i in range(doc.page_count)], "pymupdf"
         except Exception as e:
             return [], "pymupdf-error:%s" % e
 
@@ -56,9 +56,13 @@ def read_pages(pdf: Path):
         return [], "no-reader"
     try:
         out = subprocess.run([exe, "-layout", "-enc", "UTF-8", str(pdf), "-"],
-                             capture_output=True, text=True, errors="replace", timeout=180)
+                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
+        if out.returncode:
+            return [], "pdftotext-error"
         pages = out.stdout.split("\f")
-        return [(i + 1, t) for i, t in enumerate(pages) if t.strip()], "pdftotext"
+        if pages and not pages[-1].strip():
+            pages.pop()
+        return [(i + 1, t) for i, t in enumerate(pages)], "pdftotext"
     except Exception as e:
         return [], "pdftotext-error:%s" % e
 
@@ -76,6 +80,28 @@ def collect_captions(pages):
     return {k: sorted(v) for k, v in sorted(found.items())}
 
 
+def candidate_pages(pdf, captions):
+    """Rank adjacent visual pages ahead of a text-only caption page. Hints only."""
+    hints = {n: list(pages) for n, pages in captions.items()}
+    try:
+        import pymupdf
+        with pymupdf.open(str(pdf)) as doc:
+            def visual(i):
+                page = doc[i-1]
+                return any(b["bbox"][2] - b["bbox"][0] > page.rect.width * .15
+                           and b["bbox"][3] - b["bbox"][1] > page.rect.height * .08
+                           for b in page.get_image_info()) or len(page.get_drawings()) > 50
+
+            for n, pages in captions.items():
+                for i in pages:
+                    if not visual(i):
+                        nearby = [j for j in (i-1, i+1) if 1 <= j <= len(doc) and not any(j in v for v in captions.values()) and visual(j)]
+                        hints[n] = list(dict.fromkeys(nearby + hints[n]))
+    except (ImportError, RuntimeError, ValueError, OSError, AttributeError):
+        pass
+    return hints
+
+
 def parse_detected(detected, detected_dir):
     nums = set()
     for chunk in (detected or ""):
@@ -87,7 +113,10 @@ def parse_detected(detected, detected_dir):
         if not d.is_dir():
             raise SystemExit("✗ --detected-dir 不是目录: %s" % d)
         for f in d.iterdir():
-            if f.is_file():
+            if f.is_file() and f.suffix.lower() in {".png",".jpg",".jpeg",".webp",".tif",".tiff"} and f.stat().st_size:
+                # slide-maker p8_fig_7 is an unnamed region, not Figure 7.
+                if re.fullmatch(r"p\d+_fig_\d+", f.stem, re.I):
+                    continue
                 m = NAME_RE.search(f.stem)
                 if m:
                     nums.add(int(m.group(1)))
@@ -104,22 +133,30 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     pdf = Path(args.pdf)
-    if not pdf.exists():
-        print("✗ PDF 不存在: %s" % pdf)
+    def fail(message):
+        print(json.dumps({"ok": False, "error": message}, ensure_ascii=False) if args.json else message)
         return 2
+
+    if not pdf.is_file():
+        return fail("PDF 不存在: %s" % pdf)
+    if args.detected_dir and not Path(args.detected_dir).is_dir():
+        return fail("无效的图片目录")
 
     pages, reader = read_pages(pdf)
-    if not pages:
-        print("✗ 无法读取 PDF 文本（reader=%s）。扫描件需 OCR，或直接告知用户要文本版。" % reader)
-        return 2
+    if not any(t.strip() for _, t in pages):
+        return fail("无法读取 PDF 文本（reader=%s）。扫描件需 OCR。" % reader)
 
     captions = collect_captions(pages)
+    if not captions:
+        msg = "未识别主图图注，需人工确认无图、图注格式或 OCR"
+        return fail(msg)
     full = sorted(captions)
     detected = parse_detected(args.detected, args.detected_dir)
     missing = [n for n in full if n not in detected] if detected else list(full)
     extra = [n for n in detected if n not in full]
 
-    result = {"pdf": str(pdf), "reader": reader, "pages": len(pages),
+    hints = candidate_pages(pdf, captions)
+    result = {"candidate_pages": hints, "pdf": str(pdf), "reader": reader, "pages": len(pages),
               "captions": captions, "full_set": full,
               "detected": detected, "missing": missing, "extra": extra,
               "ok": not missing}
@@ -148,7 +185,7 @@ def main(argv=None):
         print("\n  ✗ 漏检 %d 张: %s" % (len(missing), ", ".join("F%d" % n for n in missing)))
         print("    逐张走回退：")
         for n in missing:
-            pages_hint = captions[n]
+            pages_hint = hints[n]
             print("      F%-3d → python <slide-maker>/scripts/extract_pdf.py page \"%s\" %s _p.png"
                   % (n, pdf.name, pages_hint[0]))
             print("            python <slide-maker>/scripts/crop_helper.py grid _p.png _grid.png")

@@ -3,7 +3,7 @@
 # 解析优先级（三级，命中即停）：
 #   1. 环境变量   —— 每个 skill 有一个专属变量，值写绝对目录
 #   2. 自动探测   —— 依次在 search_roots 下试 candidates（相对路径）
-#   3. fallback   —— 本机已知的绝对路径，仅作最后兜底，别人机器上不命中即可
+#   3. fallback   —— 用户可选配置，默认留空，仅作最后兜底，别人机器上不命中即可
 #
 # 所以「别人只要把 4 个子 skill 和本 skill 放在同一目录下」就无需改任何路径：
 #   ./paper-report-assistant/
@@ -23,6 +23,7 @@ env_prefix: PRA
 search_roots:
   - ${PRA_SKILLS_ROOT}
   - ${WORKBUDDY_SKILLS_DIR}
+  - ~/.codex/skills
   - ~/.workbuddy/skills
   - .
   - ..
@@ -43,8 +44,6 @@ skills:
       - skills/academic-writing-skills
       - academic-writing-skills
       - paper-referee/_deps/academic-writing-skills/skills/academic-writing-skills
-    fallback:
-      - C:/Users/20917/WorkBuddy/2026-12-5skill规划/_deps/academic-writing-skills/skills/academic-writing-skills
     note: >
       只有含 references/banned_words.md 与 scripts/audit_prose_patterns.py 的那份才算完整版；
       ~/.workbuddy/skills/paper-referee/_deps/ 下的副本通常只有 paper-review 子 skill，会被 markers 判为不命中。
@@ -59,8 +58,6 @@ skills:
       - nature-paper-xray
       - skills/nature-paper-xray
       - nature-skills/skills/nature-paper-xray
-    fallback:
-      - C:/Users/20917/.workbuddy/skills/nature-skills/skills/nature-paper-xray
     note: 天然无头，可直接整篇交给它读。
 
   paper-analyzer:
@@ -73,8 +70,6 @@ skills:
       - paper-analyzer
       - skills/paper-analyzer
       - paper-craft-skills/skills/paper-analyzer
-    fallback:
-      - C:/Users/20917/.workbuddy/skills/paper-craft-skills/skills/paper-analyzer
     note: 只借它的结构颗粒度与九段路标；它自带的 HTML 模板与 CDN 一律不用。
 
   slide-maker:
@@ -89,8 +84,6 @@ skills:
       - slide-maker
       - skills/slide-maker
       - slides_maker/skills/slide-maker
-    fallback:
-      - C:/Users/20917/.workbuddy/skills/slides_maker/skills/slide-maker
     note: 取图（extract_pdf.py / crop_helper.py）、字数门禁（plan_wordcount.py）、环境自检（check_env.py）都指向这里。
 
 # 自有资产：随本 skill 一起分发，不需要探测，只校验完整性。

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>论文精读报告 · 款 C · 编辑部杂志</title>
+<title>{{p_title_cn}} · 论文精读报告</title>
 <style>
 :root{
   --bg:#F3EDDF; --paper:#FFFCF5; --panel:#FBF6E9; --side-bg:#F8F2E4;
@@ -97,7 +97,7 @@ li{margin:4px 0}
 hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
 .foot{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
 @media(max-width:860px){.side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}.main{margin-left:0;padding:0 16px 50px}.top{margin:0 -16px;padding:10px 16px}.paper{padding:22px 18px}.cards,.mini{grid-template-columns:1fr}}
-@media print{.side,.top{display:none}.main{margin:0;padding:0}.paper{border:0;max-width:none}.panel{display:block!important}details.fold{break-inside:avoid}}
+@media print{.side,.top{display:none}.main{margin:0;padding:0}.paper{border:0;max-width:none}.panel{display:block!important}details.fold{break-inside:auto}}
 
 
 :root{--bg:#F4EEE0;--paper:#FFFAEE;--panel:#F1E7D2;--side-bg:#5A4E3C;--line:#D8C8A6;--ink:#2E2A22;--ink2:#635A48;--muted:#8F846C;--accent:#8C3F36;--accent-soft:#EEDCD2;--chip-bg:#EFE2CC;--fold-bg:#FFFDF7;--th-bg:#EFE4CE;--code-bg:#F2E9D6;--answer-bg:#F7E9DC;--ph-bg:#F5EDDA;--bar-bg:#E7DBC3;--demo-bg:#F0E3D0;--red:#A33A32;--red-bg:#F6E2DC;--green:#4E7151;--green-bg:#E9F1E7;--amber:#9A7426;--amber-bg:#F6EED6;--blue:#4F6D8A;--blue-bg:#E8EFF5}
@@ -125,15 +125,20 @@ details.fold>summary{padding-left:14px}
 .ph{border-radius:0}
 
 .ph-var{background:#F1E0D6;color:#8C3F36;padding:0 5px;border-radius:3px;font-size:12px}
-.ph-row{font-size:12px;color:#8F846C;background:#F1E7D2;padding:8px 12px}</style>
+.ph-row{font-size:12px;color:#8F846C;background:#F1E7D2;padding:8px 12px}[id^="s"]{scroll-margin-top:80px}
+@media print{.side,.top{display:none!important} main,.paper,.main{margin:0!important;width:100%!important;max-width:none!important}figure,tr{break-inside:avoid}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere} .kv dd,td,th{overflow-wrap:anywhere}
+@media(max-width:600px){.paper{padding:16px}.kv{grid-template-columns:1fr}.foldbody{padding:10px}table{display:block;overflow-x:auto}}
+@media print{.paper{padding:0;box-shadow:none}h2,h3,summary{break-after:avoid}img.figimg{max-height:65vh;object-fit:contain}}
+</style>
 </head>
 <body>
-<aside class="side"><div class="brand">论文精读报告<small>PAPER DEEP-READ REPORT</small></div><div class="navcap">报告目录</div><nav><a href="#" data-sec="s1"><span class="n">01</span>头部元信息</a><a href="#" data-sec="s2"><span class="n">02</span>30 秒速览</a><a href="#" data-sec="s3"><span class="n">03</span>深度精读</a><a href="#" data-sec="s4"><span class="n">04</span>分析流程复现</a><a href="#" data-sec="s5"><span class="n">05</span>针对性问题解答</a><a href="#" data-sec="s6"><span class="n">06</span>可沉淀内容</a><a href="#" data-sec="s7"><span class="n">07</span>附录</a></nav><div class="hintbox">点击目录跳转；正文除元信息与速览区外均为折叠面板。</div></aside>
+<aside class="side"><div class="brand">论文精读报告<small>PAPER DEEP-READ REPORT</small></div><div class="navcap">报告目录</div><nav><a href="#" data-sec="s1"><span class="n">01</span>论文信息</a><a href="#" data-sec="s2"><span class="n">02</span>30 秒速览</a><a href="#" data-sec="s3"><span class="n">03</span>深度精读</a><a href="#" data-sec="s4"><span class="n">04</span>证据复核</a><a href="#" data-sec="s5"><span class="n">05</span>针对性问题解答</a><a href="#" data-sec="s6"><span class="n">06</span>方法与工具</a><a href="#" data-sec="s7"><span class="n">07</span>附录</a></nav><div class="hintbox">点击目录跳转；正文除元信息与速览区外均为折叠面板。</div></aside>
 <main class="main">
   <div class="top"><span class="demo">模板骨架 · 变量占位</span><span class="spacer"></span>
     <button class="btn" id="expandAll">全部展开</button><button class="btn" id="collapseAll">全部收起</button></div>
   <div class="paper"><section id="s1" class="headsec">
-<h2>01 · 头部元信息</h2>
+<h2>01 · 论文信息</h2>
 <dl class="kv">
   <dt>中文标题</dt><dd><span class="ph-var">{{p_title_cn}}</span></dd>
   <dt>英文标题</dt><dd><span class="ph-var">{{p_title_en}}</span></dd>
@@ -163,56 +168,56 @@ details.fold>summary{padding-left:14px}
   <div class="card"><div class="lab">适用场景</div><div class="big"><span class="ph-var">{{use_case}}</span></div></div>
   <div class="card"><div class="lab">不适用场景</div><div class="big"><span class="ph-var">{{not_use_case}}</span></div></div>
 </div>
-<h3>一句话回答我的问题</h3>
-<div class="answer"><span class="tag t-v">已验证</span><b><span class="ph-var">{{answer_short}}</span></b><span class="ev"><span class="ph-var">{{answer_evidence}}</span></span></div>
-<h3>速览评分</h3>
+<h3>核心判断</h3>
+<div class="answer"><span class="tag t-v">原文证据</span><b><span class="ph-var">{{answer_short}}</span></b><span class="ev"><span class="ph-var">{{answer_evidence}}</span></span></div>
+<h3>阅读评价（未评项以空条表示）</h3>
 <div class="score"><span class="name">重要性</span><span class="bar"><i style="width:{{score_importance_pct}}%"></i></span><span class="v">{{score_importance}}</span></div>
 <div class="score"><span class="name">与我方向相关度</span><span class="bar"><i style="width:{{score_relevance_pct}}%"></i></span><span class="v">{{score_relevance}}</span></div>
 <div class="score"><span class="name">复现难度</span><span class="bar"><i style="width:{{score_repro_pct}}%"></i></span><span class="v">{{score_repro}}</span></div>
 </section>
 
-<details class="fold"><summary><span class="num">03</span>深度精读 · 背景 / 预备知识 / 方法 / 公式 / 实验 / 结果 / 局限<span class="st">已填充</span></summary><div class="foldbody">
+<details id="s3" class="fold"><summary><span class="num">03</span>深度精读 · 背景 / 预备知识 / 方法 / 公式 / 实验 / 结果 / 局限<span class="st">展开阅读</span></summary><div class="foldbody">
 <h3>⑨ 研究背景与动机</h3><p><span class="ph-var">{{bg_motivation}}</span></p>
 <h3>研究问题与假设</h3><p><span class="ph-var">{{rq_hypothesis}}</span></p>
 <h3>⑩ 预备知识</h3><ul><span class="ph-var">{{prereq_list}}</span></ul>
-<h3>⑪ 方法详解一：整体架构（生信 + 结构分析流程）</h3><ol><span class="ph-var">{{workflow_list}}</span></ol>
+<h3>⑪ 方法详解一：整体架构</h3><ol><span class="ph-var">{{workflow_list}}</span></ol>
 <figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig1_caption}}</span></figcaption></figure>
 <h3>⑪ 方法详解二：关键模块</h3>
 <p><b>模块 A</b><br><span class="ph-var">{{module_A}}</span></p>
 <p><b>模块 B</b><br><span class="ph-var">{{module_B}}</span></p>
 <p><b>模块 C</b><br><span class="ph-var">{{module_C}}</span></p>
-<h3>⑫ 承重公式与符号表</h3>
+<h3>⑫ 关键关系与符号</h3>
 <div class="formula"><span class="ph-var">{{formula_1}}</span></div><p><span class="ph-var">{{formula_1_note}}</span></p>
 <div class="formula"><span class="ph-var">{{formula_2}}</span></div><p><span class="ph-var">{{formula_2_note}}</span></p>
 <span class="ph-var">{{symbol_table}}</span>
 <h3>⑬ 实验设置</h3><span class="ph-var">{{exp_setup}}</span>
 <h3>⑭ 结果解读</h3><p><span class="ph-var">{{main_results}}</span></p><p><span class="ph-var">{{ablation}}</span></p>
-<h3>⑮ 作者自述的局限</h3><ul><span class="ph-var">{{author_limits}}</span></ul>
+<h3>⑮ 研究局限与解读边界</h3><ul><span class="ph-var">{{author_limits}}</span></ul>
 </div></details>
 
-<details class="fold"><summary><span class="num">04</span>分析流程复现 · 步骤 / 输入 / 工具版本 / 关键参数 / 输出图<span class="st">逐步可复现</span></summary><div class="foldbody">
-<p><b>复现级工作流</b>：每一步给出输入、工具版本、参数与预期输出图。</p>
+<details id="s4" class="fold"><summary><span class="num">04</span>证据复核 · 数据来源与分析条件<span class="st">对照原文</span></summary><div class="foldbody">
+
 <span class="ph-var">{{workflow_table}}</span>
-<details class="fold"><summary><span class="num">S1</span>步骤 1–3 · 命令示例<span class="st">可展开</span></summary><div class="foldbody"><pre><span class="ph-var">{{cmd_block_1}}</span></pre></div></details>
-<details class="fold"><summary><span class="num">S2</span>步骤 4–5 · 结构建模与能量计算<span class="st">可展开</span></summary><div class="foldbody"><pre><span class="ph-var">{{cmd_block_2}}</span></pre></div></details>
+<details class="fold"><summary><span class="num">S1</span>数据来源与复核说明<span class="st">可展开</span></summary><div class="foldbody"><pre><span class="ph-var">{{cmd_block_1}}</span></pre></div></details>
+<details class="fold"><summary><span class="num">S2</span>分析条件与限制<span class="st">可展开</span></summary><div class="foldbody"><pre><span class="ph-var">{{cmd_block_2}}</span></pre></div></details>
 <figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig2_caption}}</span></figcaption></figure>
 <figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig3_caption}}</span></figcaption></figure>
 </div></details>
 
-<details class="fold"><summary><span class="num">05</span>针对性问题的解答 · 附原文证据与分档标准<span class="st">逐条作答</span></summary><div class="foldbody">
-<div class="grade"><b>分档标准声明</b>：以下判断的排序是<b>本报告的判断</b>，不是原文结论。<br>
+<details id="s5" class="fold"><summary><span class="num">05</span>针对性问题的解答 · 附原文证据与分档标准<span class="st">逐条作答</span></summary><div class="foldbody">
+<div class="grade"><b>分档标准声明</b>：以下分档由报告撰写者依据论文证据评定。<br>
 <span class="tag t-v">已验证</span>原文有直接实验数据支持；<span class="tag t-m">提到未做</span>原文提及该方向但未提供数据；<span class="tag t-i">推断</span>基于本文机制推出、原文没有直接验证的方向。</div>
 <span class="ph-var">{{qa_blocks}}</span>
 <p class="ph-row">每个问题块结构：&lt;div class="qa"&gt; → &lt;div class="q"&gt;问题&lt;/div&gt; → 每条答案以分档标签开头，原文证据放入 &lt;span class="ev"&gt; 并标注图号/章节。</p>
 </div></details>
 
-<details class="fold"><summary><span class="num">06</span>可沉淀内容 · 可复用零件 / 软硬件硬需求<span class="st">详细清单</span></summary><div class="foldbody">
-<h3>⑱ 可借鉴的「零件」</h3><span class="ph-var">{{reusable_table}}</span>
-<h3>⑲ 计算软件与工具硬需求</h3><span class="ph-var">{{hardware_table}}</span>
+<details id="s6" class="fold"><summary><span class="num">06</span>方法与工具 · 适用范围与条件<span class="st">详细清单</span></summary><div class="foldbody">
+<h3>⑱ 可借鉴的方法</h3><span class="ph-var">{{reusable_table}}</span>
+<h3>⑲ 计算软件与工具</h3><span class="ph-var">{{hardware_table}}</span>
 <p class="note"><span class="ph-var">{{no_drylab_note}}</span></p>
 </div></details>
 
-<details class="fold"><summary><span class="num">07</span>附录 · 术语表 / 图表索引 / 参考文献<span class="st">已填充</span></summary><div class="foldbody">
+<details id="s7" class="fold"><summary><span class="num">07</span>附录 · 术语表 / 图表索引 / 参考文献<span class="st">展开阅读</span></summary><div class="foldbody">
 <h3>⑳ 术语表</h3><span class="ph-var">{{glossary_table}}</span>
 <h3>㉑ 重要图表索引</h3><span class="ph-var">{{figure_index_table}}</span>
 <figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption><span class="ph-var">{{fig4_caption}}</span></figcaption></figure>
@@ -223,11 +228,15 @@ details.fold>summary{padding-left:14px}
 document.querySelectorAll('.side nav a').forEach(function(a){
   a.addEventListener('click',function(e){
     e.preventDefault();
-    var t=document.querySelector('[data-sec="'+a.dataset.sec+'"]');
+    var t=document.getElementById(a.dataset.sec);
+    if(t && t.tagName==='DETAILS') t.open=true;
     if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
   });
 });
 document.getElementById('expandAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=true})});
 document.getElementById('collapseAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=false})});
+var closedFolds=[];
+window.addEventListener('beforeprint',function(){closedFolds=Array.from(document.querySelectorAll('details:not([open])'));closedFolds.forEach(function(d){d.open=true})});
+window.addEventListener('afterprint',function(){closedFolds.forEach(function(d){d.open=false})});
 </script>
 </body></html>

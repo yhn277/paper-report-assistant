@@ -81,6 +81,10 @@ def finalize(text, images=None, demo=None, footer=None):
     """
     text = PH_VAR_SPAN.sub(r"\1", text)
     text = PH_ROW.sub("", text)
+    if not images:
+        text = PH_DIV.sub("", text)
+    if not demo:
+        demo = "论文精读"
     if demo:
         text = text.replace(OLD_DEMO, '<span class="demo">%s</span>' % demo)
     if images:
@@ -91,12 +95,14 @@ def finalize(text, images=None, demo=None, footer=None):
             key = "fig%d" % len(order)
             src = images.get(key)
             if not src:
-                return m.group(0)
+                return ""
             if not str(src).startswith("data:"):
                 src = to_data_uri(src)
             return '<img class="figimg" alt="%s" src="%s">' % (key, src)
 
         text = PH_DIV.sub(repl, text)
+    if not footer:
+        footer = "论文精读报告"
     if footer:
         text = FOOT.sub('<div class="foot">%s</div>' % footer, text, count=1)
     text = text.replace("</style>", FIG_CSS + "</style>", 1)
@@ -108,6 +114,8 @@ def validate_html(text):
     errors, warnings = [], []
 
     left = sorted(set(VAR_RE.findall(text)))
+    if PH_DIV.search(text) or OLD_DEMO in text:
+        errors.append("残留编辑用图框或模板标记")
     if left:
         errors.append("残留占位符 %d 个: %s" % (len(left), ", ".join("{{%s}}" % v for v in left)))
 
@@ -117,13 +125,13 @@ def validate_html(text):
     if text.lower().count("<details") != text.lower().count("</details>"):
         errors.append("<details> 未配平（检查折叠面板与 04 节两个嵌套块）")
 
-    missing_sec = [k for k in SECTION_KEYS if ('data-sec="%s"' % k) not in text]
+    missing_sec = [k for k in SECTION_KEYS if text.count('data-sec="%s"' % k) != 1 or text.count('id="%s"' % k) != 1]
     if missing_sec:
         errors.append("缺少栏目锚点: %s（侧栏 7 项必须一一对应）" % ", ".join(missing_sec))
     if 'class="fold"' not in text:
         warnings.append("未发现 details.fold —— 03–07 应为折叠面板")
     if 'class="ev"' not in text:
-        warnings.append("未发现 .ev 证据块 —— 模板要求原文证据标红并带锚点")
+        errors.append("未发现 .ev 证据块 —— 模板要求原文证据标红并带锚点")
     if 'class="grade"' not in text:
         warnings.append("未发现 .grade 分档声明 —— 05 节开头声明应原样保留")
     return errors, warnings
@@ -182,7 +190,7 @@ def main(argv=None):
             if n.endswith("_pct"):
                 values[n] = "0"
             elif n.startswith("score_"):
-                values[n] = "3.0"
+                values[n] = "未评"
             elif n in ("skill_name",):
                 values[n] = "paper-report-assistant"
         Path(args.scaffold_values).write_text(
@@ -204,6 +212,8 @@ def main(argv=None):
         else:
             filled[n] = html_mod.escape(str(v), quote=False) if args.escape else str(v)
 
+    if all(filled.get("score_" + k) == "未评" for k in ("relevance","importance","repro")):
+        tpl = re.sub(r"<h3>阅读评价.*?</section>", "</section>", tpl, count=1, flags=re.S)
     if missing and args.strict:
         print("✗ strict 模式下有 %d 个变量未填: %s" % (len(missing), ", ".join(missing)))
         return 1
@@ -216,6 +226,9 @@ def main(argv=None):
     for pair in [x for x in args.images.split(";") if x.strip()]:
         k, _, v = pair.partition("=")
         images[k.strip()] = v.strip()
+    unknown = set(images) - {"fig%d" % (i+1) for i in range(len(PH_DIV.findall(tpl)))}
+    if unknown:
+        ap.error("无对应图槽: " + str(sorted(unknown)))
     if not args.no_finalize:
         out_text = finalize(out_text, images, args.demo, args.footer)
     out_path = Path(args.out)

@@ -123,6 +123,8 @@ details.fold>summary{padding-left:14px}
 .answer{border-radius:0;background:#F9E9DE}
 .qa{border-left-color:var(--accent)}
 .ph{border-radius:0}
+[id^="s"]{scroll-margin-top:80px}
+@media print{.side,.top{display:none!important} main,.paper,.main{margin:0!important;width:100%!important;max-width:none!important}figure,tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -130,7 +132,7 @@ details.fold>summary{padding-left:14px}
 <main class="main">
   <div class="top"><span class="demo">示例内容 · 仅用于展示模板结构</span><span class="spacer"></span>
     <button class="btn" id="expandAll">全部展开</button><button class="btn" id="collapseAll">全部收起</button></div>
-  <div class="paper"><section data-sec="s1" class="headsec">
+  <div class="paper"><section id="s1" class="headsec">
 <h2><span class="bignum">01</span>头部元信息</h2>
 <dl class="kv">
   <dt>中文标题</dt><dd>启动子编辑创制广谱抗白叶枯病水稻材料的机制与位点图谱（示例）</dd>
@@ -148,7 +150,7 @@ details.fold>summary{padding-left:14px}
 我的标签：<span class="tag t-i">作物抗病</span><span class="tag t-i">启动子工程</span><span class="tag t-i">位点改造</span></p>
 </section>
 
-<section data-sec="s2" class="headsec">
+<section id="s2" class="headsec">
 <h2><span class="bignum">02</span>30 秒速览</h2>
 <h3>核心贡献</h3>
 <ol>
@@ -173,7 +175,7 @@ details.fold>summary{padding-left:14px}
 <div class="score"><span class="name">与我方向相关度</span><span class="bar"><i style="width:96%"></i></span><span class="v">4.8</span></div>
 <div class="score"><span class="name">复现难度</span><span class="bar"><i style="width:64%"></i></span><span class="v">3.2</span></div>
 </section>
-<details class="fold"><summary><span class="num">03</span>深度精读 · 背景 / 预备知识 / 方法 / 公式 / 实验 / 结果 / 局限<span class="st">已填充</span></summary><div class="foldbody"><h3>⑨ 研究背景与动机</h3>
+<details id="s3" class="fold"><summary><span class="num">03</span>深度精读 · 背景 / 预备知识 / 方法 / 公式 / 实验 / 结果 / 局限<span class="st">已填充</span></summary><div class="foldbody"><h3>⑨ 研究背景与动机</h3>
 <p>白叶枯病菌 Xoo 分泌 TALE 类效应子，结合寄主 SWEET 基因启动子区的 EBE 元件并激活其表达，为病原菌提供营养，导致感病。作者指出既有策略的缺陷是：<b>依赖单个 R 基因的抗性容易被 TALE 变异规避</b>，且直接敲除 SWEET 基因会带来发育代价。<span class="ev">"Single R gene-based resistance is often overcome by TALE variation, whereas complete loss of SWEET function causes developmental defects." [§1, para 2]</span></p>
 <h3>研究问题与假设</h3>
 <p>问题：能否通过改写启动子中的 EBE 元件，既阻断 TALE 结合、又保留基因的基础表达？假设：EBE 核心区碱基层叠突变可降低 TALE 亲和力而不破坏启动子基本功能。该假设可通过体外结合实验与抗病表型双重证伪。</p>
@@ -194,7 +196,7 @@ details.fold>summary{padding-left:14px}
   <li>CRISPR-Cas9 构建 12 种等位变异株系，接种 8 个小种鉴定抗性。</li>
   <li>田间小区试验检测产量性状，评估改造代价。</li>
 </ol>
-<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文 Fig.1 提取后粘贴至此</span></div><figcaption>图 1 ｜ 研究整体设计与技术路线（论文 Fig.1）</figcaption></figure>
+<figure class="fig"><p class="note">本示例仅展示图注格式，未附原图。</p><figcaption>图 1 ｜ 研究整体设计与技术路线（论文 Fig.1）</figcaption></figure>
 <h3>⑪ 方法详解二：关键模块</h3>
 <p><b>模块 A｜EBE 定位（问题：病原菌究竟结合哪个位点？）</b><br>怎么做：RVD 预测 + 多小种序列比对 + 保守性打分。结果与意义：锁定 EBE14-1/2/3 三个候选，其中 EBE14-2 在 8 个小种中保守度最高。与已有方法的差异：以往只按单个小种预测，本文用跨小种共识提高位点普适性。<span class="ev">[§2.1][Fig.2a]</span></p>
 <p><b>模块 B｜结构层面的亲和力解释（问题：为什么该位点关键？）</b><br>怎么做：同源建模 TALE-DNA 复合体，统计 RVD 与靶碱基的氢键数。结果与意义：EBE14-2 核心 6 bp 与 3 个 TALE 的 RVD 形成密集氢键网络，突变后结合自由能显著升高。差异：既往研究多做序列层面比对，本文补充结构解释。<span class="ev">[§2.3][Fig.2c]</span></p>
@@ -211,7 +213,7 @@ details.fold>summary{padding-left:14px}
 <p>主结果：EBE14-2 核心区编辑株系对 8 个小种平均抗性指数达 <b>0.82</b>，野生型为 0.11；SWEET14 基础表达量为野生型的 78%，避免全敲除的发育代价。<span class="ev">[Table 1][Fig.3b]</span> 消融实验：分别回补 EBE14-1、EBE14-3 后抗性变化不显著，仅回补 EBE14-2 使抗性回落到 0.29，证明 EBE14-2 是主要贡献位点。<span class="ev">[Fig.4a]</span> 判断：结果基本支撑"保留表达的功能性启动子编辑优于基因敲除"的主张，但田间验证只覆盖两点一年。</p>
 <h3>⑮ 作者自述的局限</h3>
 <ul><li>仅在一个水稻遗传背景中完成验证。</li><li>未评估 EBE14-1 与 EBE14-2 同时编辑的叠加效应。</li><li>TALE 长期进化可能绕过改造位点。</li></ul></div></details>
-<details class="fold"><summary><span class="num">04</span>分析流程复现 · 步骤 / 输入 / 工具版本 / 关键参数 / 输出图<span class="st">逐步可复现</span></summary><div class="foldbody"><p><b>复现级工作流</b>：每一步给出可直接执行的输入、工具版本、参数与预期输出图；点击步骤可查看命令细节。</p>
+<details id="s4" class="fold"><summary><span class="num">04</span>分析流程复现 · 步骤 / 输入 / 工具版本 / 关键参数 / 输出图<span class="st">逐步可复现</span></summary><div class="foldbody"><p><b>复现级工作流</b>：每一步给出可直接执行的输入、工具版本、参数与预期输出图；点击步骤可查看命令细节。</p>
 <table><tr><th>#</th><th>步骤</th><th>输入</th><th>工具/版本</th><th>关键参数</th><th>→ 输出图</th></tr>
 <tr><td>1</td><td>TALE 序列检索</td><td>8 个 Xoo 小种基因组</td><td>NCBI BLAST+ 2.14.0</td><td>-evalue 1e-5 -max_target_seqs 200</td><td>补充表 S1</td></tr>
 <tr><td>2</td><td>RVD 编码解析</td><td>TALE 蛋白序列</td><td>TALgetter 1.0 / Java 11</td><td>默认阈值 0.7；输出 EBE 序列</td><td>Fig.2a</td></tr>
@@ -239,9 +241,9 @@ python run_alpha.py --fasta tale_ebe.fa --num_recycles 12 --model_type multimer
 foldx --command RepairPDB --pdb complex.pdb
 foldx --command PositionScan --pdb complex repaired.pdb --positions 175,176,177,178,179,180</pre>
 </div></details>
-<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文 Fig.2 提取后粘贴至此</span></div><figcaption>图 2 ｜ EBE 定位与结构建模（论文 Fig.2）</figcaption></figure>
-<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文 Fig.4 提取后粘贴至此</span></div><figcaption>图 3 ｜ 抗病与产量鉴定结果（论文 Fig.4）</figcaption></figure></div></details>
-<details class="fold"><summary><span class="num">05</span>针对性问题的解答 · 附原文证据与分档标准<span class="st">逐条作答</span></summary><div class="foldbody"><div class="grade"><b>分档标准声明</b>：以下判断的排序是<b>本报告的判断</b>，不是原文结论。<br>
+<figure class="fig"><p class="note">本示例仅展示图注格式，未附原图。</p><figcaption>图 2 ｜ EBE 定位与结构建模（论文 Fig.2）</figcaption></figure>
+<figure class="fig"><p class="note">本示例仅展示图注格式，未附原图。</p><figcaption>图 3 ｜ 抗病与产量鉴定结果（论文 Fig.4）</figcaption></figure></div></details>
+<details id="s5" class="fold"><summary><span class="num">05</span>针对性问题的解答 · 附原文证据与分档标准<span class="st">逐条作答</span></summary><div class="foldbody"><div class="grade"><b>分档标准声明</b>：以下判断的排序是<b>本报告的判断</b>，不是原文结论。<br>
 <span class="tag t-v">已验证</span>原文有直接实验数据支持；
 <span class="tag t-m">提到未做</span>原文提及该方向但未提供数据；
 <span class="tag t-i">推断</span>基于本文机制推出、原文没有直接验证的方向。</div><div class="qa"><div class="q">Q1：<i>OsSWEET14</i> 的哪些位点具有改造价值？</div>
@@ -258,7 +260,7 @@ foldx --command PositionScan --pdb complex repaired.pdb --positions 175,176,177,
 <p><span class="tag t-m">提到未做</span>作者仅用软件预测脱靶评分，未做全基因组脱靶检测。<span class="ev">[§5.1]</span></p>
 <p><span class="tag t-i">推断</span>TALE 群体进化可能改变 RVD 组成，从而绕过被改造的 EBE 位点；建议设计多位点叠加策略。</p>
 </div></div></details>
-<details class="fold"><summary><span class="num">06</span>可沉淀内容 · 可复用零件 / 软硬件硬需求<span class="st">详细清单</span></summary><div class="foldbody"><h3>⑱ 可借鉴的「零件」</h3>
+<details id="s6" class="fold"><summary><span class="num">06</span>可沉淀内容 · 可复用零件 / 软硬件硬需求<span class="st">详细清单</span></summary><div class="foldbody"><h3>⑱ 可借鉴的「零件」</h3>
 <table><tr><th>零件</th><th>类型</th><th>可复用程度</th><th>说明</th></tr>
 <tr><td>跨小种 EBE 共识定位</td><td>方法组件</td><td>高</td><td>可直接迁移到其他 TALE-SWEET 组合</td></tr>
 <tr><td>RVD-碱基权重打分</td><td>分析方法</td><td>中</td><td>需重新校准权重参数</td></tr>
@@ -272,7 +274,7 @@ foldx --command PositionScan --pdb complex repaired.pdb --positions 175,176,177,
 <tr><td>能量计算</td><td>FoldX 5</td><td>CPU 16 核 / 32 GB 内存</td><td>需学术授权</td></tr>
 <tr><td>可视化</td><td>PyMOL 2.5.2</td><td>普通图形工作站</td><td>输出论文级结构图</td></tr></table>
 <p class="note">若论文未涉及任何干实验计算内容，本节应直接写：该实验未涉及生物信息的干实验计算内容。</p></div></details>
-<details class="fold"><summary><span class="num">07</span>附录 · 术语表 / 图表索引 / 参考文献<span class="st">已填充</span></summary><div class="foldbody"><h3>⑳ 术语表</h3>
+<details id="s7" class="fold"><summary><span class="num">07</span>附录 · 术语表 / 图表索引 / 参考文献<span class="st">已填充</span></summary><div class="foldbody"><h3>⑳ 术语表</h3>
 <table><tr><th>术语</th><th>释义</th></tr>
 <tr><td>TALE</td><td>转录激活因子样效应子，病原菌分泌的 DNA 结合蛋白</td></tr>
 <tr><td>RVD</td><td>重复可变双残基，决定 TALE 对碱基的识别特异性</td></tr>
@@ -285,7 +287,7 @@ foldx --command PositionScan --pdb complex repaired.pdb --positions 175,176,177,
 <tr><td>Fig.3</td><td>编辑材料与抗病表型</td><td>核心证据，对应问题 Q1</td></tr>
 <tr><td>Fig.4</td><td>消融与产量评价</td><td>证明 EBE14-2 主导作用</td></tr>
 <tr><td>Table 1</td><td>12 种等位材料表型汇总</td><td>位点优先级排序依据</td></tr></table>
-<figure class="fig"><div class="ph"><span class="ic">▧</span><span>图片占位 · 从论文原文提取后粘贴至此</span></div><figcaption>图 4 ｜ 关键结果图占位（示例）</figcaption></figure>
+<figure class="fig"><p class="note">本示例仅展示图注格式，未附原图。</p><figcaption>图 4 ｜ 关键结果图（示例）</figcaption></figure>
 <h3>㉒ 参考文献格式</h3>
 <pre>@article{zhang2024promoter,
   title   = {Promoter editing of OsSWEET14 confers broad-spectrum resistance to Xanthomonas oryzae pv. oryzae},
@@ -299,11 +301,15 @@ foldx --command PositionScan --pdb complex repaired.pdb --positions 175,176,177,
 document.querySelectorAll('.side nav a').forEach(function(a){
   a.addEventListener('click',function(e){
     e.preventDefault();
-    var t=document.querySelector('[data-sec="'+a.dataset.sec+'"]');
+    var t=document.getElementById(a.dataset.sec);
+    if(t && t.tagName==='DETAILS') t.open=true;
     if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
   });
 });
 document.getElementById('expandAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=true})});
 document.getElementById('collapseAll').addEventListener('click',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=false})});
+var closedFolds=[];
+window.addEventListener('beforeprint',function(){closedFolds=Array.from(document.querySelectorAll('details:not([open])'));closedFolds.forEach(function(d){d.open=true})});
+window.addEventListener('afterprint',function(){closedFolds.forEach(function(d){d.open=false})});
 </script>
 </body></html>

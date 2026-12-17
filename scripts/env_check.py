@@ -212,7 +212,7 @@ def verdict(pkg_rows, bin_rows, raster, assets, branch="all"):
             lst.append(text)
 
     for r in pkg_rows:
-        if r["tag"] == TAG_OK:
+        if r["tag"] == TAG_OK or r["name"] == "cairosvg":
             continue
         sev = r["severity"]
         scope = sev.split(":")[1] if ":" in sev else "any"
@@ -240,11 +240,16 @@ def verdict(pkg_rows, bin_rows, raster, assets, branch="all"):
         if raster["tag"] != TAG_OK:
             add(degraded, "Chrome/Edge 与 cairosvg 同时缺失 —— 跳过图标（不是阻塞，不许用 emoji 顶替）")
 
-    for name, info in (assets.get("skills") or {}).items():
-        if not info:
+    if assets.get("error"):
+        add(blocking, "路径解析失败: " + assets["error"])
+    required = {"report": ("nature-paper-xray", "paper-analyzer", "academic-writing-skills"),
+                "ppt": ("slide-maker",)}
+    for name in (required["report"] + required["ppt"] if branch == "all" else required[branch]):
+        if not (assets.get("skills") or {}).get(name):
             add(blocking, "子 skill 未解析到: %s（放同级目录或设对应环境变量）" % name)
-    for name, info in (assets.get("assets") or {}).items():
-        if not info:
+    if branch != "ppt":
+        name = "editorial-magazine"
+        if not (assets.get("assets") or {}).get(name):
             add(blocking, "内置资产缺失: %s" % name)
 
     # poppler 来源提醒：来自 conda 时，升级/卸载 conda 会连带断链
@@ -278,10 +283,7 @@ def main(argv=None):
     assets = check_assets()
     blocking, degraded, notes = verdict(pkgs, bins, raster, assets, args.branch)
 
-    if args.branch == "all":
-        code = 2 if blocking else (1 if degraded else 0)
-    else:
-        code = 2 if blocking else (1 if degraded else 0)
+    code = 2 if blocking else (1 if degraded else 0)
 
     result = {"python": py, "packages": pkgs, "binaries": bins, "rasterizer": raster,
               "assets": assets, "blocking": blocking, "degraded": degraded,
@@ -354,7 +356,7 @@ def main(argv=None):
         for t in notes:
             print("  · %s" % t)
     if not (blocking or degraded):
-        print("✓ 环境完备，两条分支均可正常运行。")
+        print("✓ 环境完备，所选分支可正常运行。")
 
     print("-" * W)
     verdict_map = {0: "可正常运行", 1: "可运行（有降级项，须写入交付说明）", 2: "存在阻塞项"}
